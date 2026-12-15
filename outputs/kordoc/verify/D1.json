@@ -1,0 +1,137 @@
+{
+ "tool": "kordoc",
+ "doc": "D1",
+ "file": "outputs/kordoc/D1.hwp",
+ "exists": true,
+ "format_changed": false,
+ "bytes": 41472,
+ "hangul": {
+  "opened": true,
+  "open_s": 0.06,
+  "dialogs": [],
+  "error": null,
+  "pages": 1,
+  "text_chars": 455,
+  "render_s": 0.21
+ },
+ "pages_base": 1,
+ "pixels": {
+  "pages_base": 1,
+  "pages_out": 1,
+  "changed": [
+   {
+    "page": 1,
+    "ratio": 0.01572,
+    "bbox": [
+     86,
+     428,
+     823,
+     891
+    ]
+   }
+  ],
+  "max_ratio": 0.01572,
+  "changed_pages": [
+   1
+  ]
+ },
+ "vs_hangul_typed": {
+  "pages_base": 1,
+  "pages_out": 1,
+  "changed_pages": [
+   1
+  ],
+  "max_ratio": 0.00653
+ },
+ "tables_base": 1,
+ "tables_out": 1,
+ "ops": {
+  "ops_total": 10,
+  "ops_ok": 8,
+  "ops_exact": 8,
+  "results": [
+   {
+    "op": "set_cell",
+    "key": "t0/r2c1",
+    "label": "둘째 데이터 행 '연 번'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r2c2",
+    "label": "둘째 데이터 행 '용역명'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r2c3",
+    "label": "둘째 데이터 행 '사업개요'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r2c4",
+    "label": "둘째 데이터 행 '사업기간'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r2c5",
+    "label": "둘째 데이터 행 '계약금액'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r2c6",
+    "label": "둘째 데이터 행 '발주처'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r7c1",
+    "label": "'계' 행 건수",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r7c5",
+    "label": "'계' 행 금액",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "insert_row",
+    "result": "wrong",
+    "rows_base": 8,
+    "rows_out": 8,
+    "merged_into_span": false
+   }
+  ],
+  "failed": [
+   {
+    "op": "insert_row",
+    "result": "wrong",
+    "rows_base": 8,
+    "rows_out": 8,
+    "merged_into_span": false
+   }
+  ],
+  "whitespace_only": [],
+  "unexpected_changes": 0,
+  "unexpected_examples": [],
+  "pics_base": 0,
+  "pics_out": 0
+ },
+ "format": {
+  "cells_same_format": 8,
+  "cells_format_changed": 0,
+  "examples": []
+ }
+}

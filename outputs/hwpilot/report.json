@@ -1,0 +1,148 @@
+{
+ "tool": "hwpilot (devxoul/hwpilot, open-source CLI; not the hwpilot.com service)",
+ "version": "0.1.0 @ commit 7471fdfa77c72245e538ef33852b3f60aa581042 (2026-04-20, 'Merge pull request #30 fix/hwpx-nested-tables'), run from TypeScript source via tsx 4 on Node v24.14.0 (no bun)",
+ "interface": "cli",
+ "install": {
+  "how": "git clone https://github.com/devxoul/hwpilot.git tools/hwpilot/repo; cd repo; npm install --ignore-scripts --no-audit --no-fund; npm install --ignore-scripts --no-save tsx@4; run with tools/hwpilot/scripts/hwpilot.sh = HWPILOT_NO_DAEMON=1 node_modules/.bin/tsx --tsconfig repo/tsconfig.json repo/src/cli/main.ts ...",
+  "seconds": 24,
+  "problems": "npm package 'hwpilot' does not exist (README says npm install -g hwpilot); bin is src/cli/main.ts with '#!/usr/bin/env bun'. tsx runs it under Node, but tsx resolves the '@/...' aliases only when given --tsconfig (otherwise ERR_MODULE_NOT_FOUND '@/cli' when cwd is not the repo). The default daemon mode cannot work under tsx/Node (it spawns process.argv0 with a .ts entry), so HWPILOT_NO_DAEMON=1 is set; every command then loads and writes the file synchronously. bun not needed. Seconds = npm installs measured (23.5 s); git clone not timed (a few seconds)."
+ },
+ "network_findings": "hwpilot package.json has no preinstall/install/postinstall (only build/postbuild/prepublishOnly/postpublish using bun; not run). After install, the only dependency with a lifecycle script was esbuild (pulled in by tsx, which I added): postinstall 'node install.js' skipped by --ignore-scripts; tsx works without it via @esbuild/win32-x64. grep of src/ and scripts/: no fetch, http/https modules, axios, XMLHttpRequest, WebSocket, telemetry or update checks. http(s) strings are only XML namespace URIs; the markdown image handler refuses remote URLs ('Remote URLs not supported'). node:net appears only in the per-file daemon: server listens on 127.0.0.1 port 0 with a random token, client connects to 127.0.0.1; state file hwpilotd-<sha256(path)>.json in os.tmpdir(); daemon is spawned detached via child_process (disabled here with HWPILOT_NO_DAEMON=1; no state files left). Other child_process use: shared/viewer.ts runs mdfind/osascript (macOS only, 'validate' with HWPILOT_VIEWER=1, never triggered on Windows). Env vars read: HWPILOT_NO_DAEMON, HWPILOT_VIEWER, HWPILOT_DAEMON_FLUSH_MS, HWPILOT_DAEMON_IDLE_MS. No credential reads, no home-folder scans, no obfuscated code. Nothing sends document content anywhere.",
+ "docs": {
+  "A": {
+   "status": "partial",
+   "output": "outputs/hwpilot/A.hwp",
+   "seconds": 20.4,
+   "ops_total": 6,
+   "ops_done": 0,
+   "ops_failed": [
+    {
+     "op": "set_cell t1 r1c1 기업명",
+     "why": "{\"error\":\"Cell not found for reference: s0.t1.r1.c1\"}. HWP 5.0 cell edit (patchTableCellText) only patches an existing PARA_TEXT record; an empty cell paragraph has none, so empty cells cannot be filled. File left unchanged by the call."
+    },
+    {
+     "op": "set_cell t1 r1c3 대표자",
+     "why": "Cell not found for reference: s0.t1.r1.c3 (empty cell, same cause)"
+    },
+    {
+     "op": "set_cell t1 r2c1 외주내용",
+     "why": "Cell not found for reference: s0.t1.r2.c1 (empty cell)"
+    },
+    {
+     "op": "set_cell t1 r3c1 사용목적",
+     "why": "Cell not found for reference: s0.t1.r3.c1 (empty cell)"
+    },
+    {
+     "op": "set_cell t1 r5c1 사용결과 (multi-paragraph)",
+     "why": "PARTIAL: cell has 2 guide paragraphs with text, so it can be edited: wrote the whole value into s0.t1.r5.c1.p0 and set .p1 to ''. hwpilot cannot add or delete paragraphs: every '\\n' is stored as a line-break char (0x0A) inside ONE paragraph, and the 2nd guide paragraph remains as an empty paragraph. The new text keeps the guide text's char shape (charShapeRef 7). PARA_LINE_SEG/char-shape positions are not recomputed."
+    },
+    {
+     "op": "set_cell t2 r0c1 서명 표 대표자",
+     "why": "Cell not found for reference: s0.t2.r0.c1 (empty cell)"
+    },
+    {
+     "op": "optional insert_image",
+     "why": "{\"error\":\"Image insert/replace/extract requires HWPX format. Convert with: hwp convert <file.hwp> <file.hwpx>\"}. Even for HWPX, 'image insert <file> <path>' has no position/ref argument, so a cell-end position cannot be specified."
+    }
+   ],
+   "notes": "Addressing: s0.t1.rR.cC matches tasks.json (table 1, logical row/col; no nested tables). Only the one cell that already had text could be changed. The tool's own 'validate' passes on the output. Output size unchanged (26,624 B, CFB rewritten)."
+  },
+  "B": {
+   "status": "failed",
+   "output": "outputs/hwpilot/B.hwp",
+   "seconds": 50.3,
+   "ops_total": 18,
+   "ops_done": 0,
+   "ops_failed": [
+    {
+     "op": "set_cell x17 (r0c2, r0c7, r1c2, r1c7, r2c2, r2c7, r3c2, r3c7, r4c2, r5c2, r8c1, r8c2, r8c3, r8c5, r8c6, r8c7, r8c8)",
+     "why": "All 17 target cells are empty -> 'Cell not found for reference: s0.t1.rR.cC' (same empty-cell limitation as A). Some errors also carry a misleading hint, e.g. 'Valid cell refs: s0.t1.r0.c0 through s0.t1.r0.c4' while 'table read' itself lists s0.t1.r0.c7 (the hint counts physical cells, the editor uses logical column addresses)."
+    },
+    {
+     "op": "replace_in_cell r4c7 '소프트웨어개발 (    )' -> '( O )'",
+     "why": "{\"error\":\"HWP validation failed: paragraph_completeness: 1 paragraph(s) with text missing PARA_LINE_SEG\"}. hwpilot validates the WHOLE output after every write and refuses to save. inputs/B_blank.hwp (saved by Hangul via harness/make_b_blank.py) already fails that check ('hwpilot validate inputs/B_blank.hwp' -> paragraph_completeness fail, missingLineSegCount 1, Section0 level 4), so every edit on B is blocked. No bypass flag exists. Same edit on a scratch copy of B_answer.hwp (passes validation) succeeds, so the edit itself works on valid files."
+    }
+   ],
+   "notes": "Nested 13x9 table (inside outer 1x1 table 0) is flattened by hwpilot into s0.t1; columns are logical addresses (c2, c5, c7, c8) as in the dump. Output = unchanged copy of the input (byte-identical). The 발급기관 area was not touched."
+  },
+  "C": {
+   "status": "partial",
+   "output": "outputs/hwpilot/C.hwpx",
+   "seconds": 60.9,
+   "ops_total": 22,
+   "ops_done": 14,
+   "ops_failed": [
+    {
+     "op": "replace_in_cell t100 r3c1 '전화:' (keep tab + FAX:)",
+     "why": "Not applied. The cell text has tabs ('전화:\\t\\t\\t\\tFAX:' per dump); hwpilot read drops them ('  전화:FAX:') and table edit replaces the whole <hp:t> content with plain text (setRunText), so the tabs cannot be kept. Scratch run (work/C_tab_try.hwpx) produced '  〔비공개 값〕FAX:' with the tabs gone."
+    },
+    {
+     "op": "replace_in_cell t102 r0c0 '□ 업체명:'",
+     "why": "Not applied. The cell has 10 paragraphs (title, 업체명 line, notes, nested table). In HWPX, table edit ignores the .pN part of the ref: it writes the text into p0 and empties every other paragraph, yet returns success with the .p1 ref. Scratch run of 'table edit ... s0.t102.r0.c0.p1' wiped the title and all notes."
+    },
+    {
+     "op": "set_cell nested t102>r0c0>t0 r1c0..r1c4 (5 ops)",
+     "why": "Nested tables are invisible to hwpilot for HWPX: 'table list' returns only the 114 top-level tables, 'table read s0.t102' shows no inner table, 'find \"납품완료일자\"' returns no match, and the ref grammar s{N}.t{M}.r{R}.c{C}[.p{P}] has no nested form."
+    },
+    {
+     "op": "set_cell nested t104>r2c0>t0 r1c4 (사업관리자(PM) 아래)",
+     "why": "Same: nested table not addressable ('find \"사업관리자\"' only hits an unrelated top-level table 17)."
+    }
+   ],
+   "notes": "Top-level table indices match tasks.json (s0.t100 = table 100, etc.). Done: t100 r0c1/r0c3/r1c1/r2c1 set, r4c1 replace -> '〔비공개 값〕'; t68 r2c0..c2 set, r2c3 -> '■ 동의 / □ 거부' (only row 2); t104 r5c1/r5c2 set, r9c1 -> '총 N 명'; t113 r0c1 -> '〔비공개 값〕', r1c1 set. replace_in_cell is not native: done by reading the paragraph with hwpilot, replacing the string in the script, and writing the whole paragraph back with 'table edit'. When a paragraph has several runs, all text goes into run 0 and the other runs are emptied (t113 r0c1 had 2 runs). HWPX table edit picks cells by physical <hp:tc> order inside <hp:tr>, not by colAddr (same as logical here because the target rows have no vertical merges). Output grows from 1,327,957 B to 6,544,183 B because JSZip rewrites every entry STORED (no compression). Section XML is rebuilt by fast-xml-parser (preserveOrder); linesegarray is not updated. Every edit rewrites the whole file (about 3-4 s per call). 'validate' on the output: valid."
+  },
+  "D1": {
+   "status": "partial",
+   "output": "outputs/hwpilot/D1.hwp",
+   "seconds": 20.8,
+   "ops_total": 10,
+   "ops_done": 2,
+   "ops_failed": [
+    {
+     "op": "set_cell r2c1..r2c6 (6 ops)",
+     "why": "Empty cells -> 'Cell not found for reference: s0.t0.r2.cN'"
+    },
+    {
+     "op": "insert_row below row 6",
+     "why": "No row-insert command (table subcommands: read/edit/list/add only); README: 'adding new rows or sections is not' supported."
+    },
+    {
+     "op": "set_cell new row 7 연번 '7'",
+     "why": "Depends on insert_row; not applied because current row 7 is still the 계 row."
+    }
+   ],
+   "notes": "Done: r7c1 'N건'->'M건', r7c5 '00,000천원'->'〔비공개 값〕' (cells that already had text). 'validate' passes. CFB rewritten (41,472 -> 39,936 B)."
+  },
+  "D2": {
+   "status": "done",
+   "output": "outputs/hwpilot/D2.hwp",
+   "seconds": 14.4,
+   "ops_total": 2,
+   "ops_done": 2,
+   "ops_failed": [],
+   "notes": "replace_in_cell: 'table read s0.t0' -> paragraph s0.t0.r1.c3.p0 '⧠ 앱·웹 개발 및 고도화       ' -> 'table edit s0.t0.r1.c3.p0 \"☑ 앱·웹 개발 및 고도화       \"'; the other 3 lines and the existing ☑ are unchanged (checked with table read). replace_all: 'find --json' returned 3 matches (s0.t0.r10.c2.p0, r20.c2.p0, r33.c2.p0) -> 3 table edits; changed 3 = expect_count 3; afterwards find for the old string returns 0. Neither op is native: both are built from hwpilot read/find plus a whole-paragraph rewrite. In HWP 5.0, .pN counts only paragraphs that have a PARA_TEXT record (empty paragraphs are skipped), which can shift the index in cells with blank lines. 'validate' passes."
+  },
+  "E": {
+   "status": "partial",
+   "output": "outputs/hwpilot/E.hwp",
+   "seconds": 7.9,
+   "ops_total": 2,
+   "ops_done": 1,
+   "ops_failed": [
+    {
+     "op": "replace_all '〔비공개 값〕' (expect 1)",
+     "why": "find located exactly 1 match (s0.p12) but the write failed: {\"error\":\"CFB file too large: requires 154 FAT sectors (max 109 without DIFAT chain support)\"}. hwpilot's CFB writer cannot save HWP files larger than about 7 MB (no DIFAT). Output is an unchanged copy of the input (byte-identical). Not listed in the README limitations."
+    }
+   ],
+   "notes": "read_all_text: 'hwpilot text E.hwp' -> JSON {text}, 9,089 chars (6,772 non-whitespace), including table cell text, 2.98 s wall; most of that is the roughly 2.4 s tsx/Node startup that every command pays (a no-op '--version' takes 2.5 s)."
+  }
+ },
+ "ergonomics": "Good: every command prints JSON (stdout; errors as {error, context, hint} with exit code 1); refs are short strings (s0.t1.r4.c7.p0); 'find --json' returns refs per matching paragraph and is case-insensitive; 'table read' gives cells -> paragraphs -> runs. Bad for form filling: (1) HWP 5.0 cannot write into empty cells, which is the main job of a blank form, and the error says 'Cell not found' even though 'table read' lists the cell; (2) inconsistent cell addressing: for HWP, table read/edit use logical column addresses while 'read <cellRef>' and error hints use physical cell order; for HWPX, edit uses physical order; (3) HWPX 'table edit' ignores .pN, wipes the other paragraphs in the cell and still reports success with the .pN ref; (4) no replace/find-replace command, no paragraph add/delete inside cells, no row insert, no image position; (5) nested tables are flattened into the s0.tN numbering for HWP but are completely invisible for HWPX (not even 'find' sees their text); (6) tabs are dropped from read output; (7) runs show charShapeRef 0 for every HWPX run; (8) the post-write validator rejects some Hangul-saved files (B) with no override; (9) about 2.4 s startup per command under tsx, and HWPX writes are about 3-4 s each because the whole zip is rebuilt. The README install path (npm -g) does not exist.",
+ "repro": [
+  "bash tools/hwpilot/scripts/hwpilot.sh table edit tools/hwpilot/work/A_try.hwp s0.t1.r1.c1 \"〔비공개 값〕\"   # -> {\"error\":\"Cell not found for reference: s0.t1.r1.c1\"} (empty HWP cell)",
+  "bash tools/hwpilot/scripts/hwpilot.sh validate inputs/B_blank.hwp   # -> valid:false, paragraph_completeness fail; so every write on B fails with 'HWP validation failed'",
+  "bash tools/hwpilot/scripts/hwpilot.sh table edit <copy of C_rfp.hwpx> s0.t102.r0.c0.p1 \"〔비공개 값〕\"   # success:true, but p0 is overwritten and p1..p9 emptied",
+  "bash tools/hwpilot/scripts/hwpilot.sh edit text <copy of E_plan.hwp> s0.p12 \"...\"   # -> CFB file too large: requires 154 FAT sectors (max 109 without DIFAT chain support)",
+  "cd tools/hwpilot/scripts && node run_bench.mjs A B C D1 D2 E   # full run; per-op logs in tools/hwpilot/logs/*.log.json"
+ ]
+}

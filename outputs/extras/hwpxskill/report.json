@@ -1,0 +1,43 @@
+{
+ "tool": "Canine89/hwpxskill (scripts/edit_hwpx.py, the skill's form-preserving editor)",
+ "version": "commit cb5f25b6557b47b0339398d3b5d45a57bdcb4b28 (2026-06-27, default branch HEAD; repo has no release tags)",
+ "interface": "cli (python scripts/edit_hwpx.py INPUT -o OUT --cell \"table,row,col=text\"); skill not installed into Claude",
+ "install": {
+  "how": "git clone; python -m venv tools/extras/hwpxskill/.venv; .venv/Scripts/python.exe -m pip install lxml (only third-party dependency used by edit_hwpx.py / page_guard.py / hwpx_slots.py)",
+  "seconds": 17,
+  "problems": "edit_hwpx.py does 'from page_guard import ...' and therefore cannot be run with python -I (isolated mode drops the script directory from sys.path); run it as a plain script. No other problems."
+ },
+ "network_findings": "grep over scripts/*.py and scripts/office/*.py for requests/urllib/urlopen/socket/http.client/subprocess/os.system/expanduser: no hits. No install hooks (plain scripts, no setup.py/package.json). Only dependency installed: lxml from PyPI. No telemetry or update check.",
+ "docs": {
+  "C": {
+   "status": "partial",
+   "output": "outputs/extras/hwpxskill/C.hwpx",
+   "seconds": 1,
+   "ops_total": 22,
+   "ops_done": 19,
+   "ops_failed": [
+    {
+     "op": "replace_in_cell table102 '□ 업체명:' -> '〔비공개 값〕'",
+     "why": "No cell-scoped substring replace: --replace is document-global ('□ 업체명:' occurs 5 times) and --cell overwrites the whole cell, which here also contains the title, the nested table and the notes. Not attempted."
+    },
+    {
+     "op": "set_cell table104 row5 col2 (수행책임자 본사업 참여직위 = PM)",
+     "why": "WRONG TARGET, silently. edit_hwpx._find_cell searches './/hp:tc' of the table (descendants incl. nested tables) and returns the first cell whose cellAddr matches; the org-chart nested table in table 104 also has a cell (row 5, col 2), reached first in document order, so 'PM' was written into the nested org-chart cell and the outer cell stays empty. The tool reported 'cells updated: 21' with no warning. (row5 col1 and row9 col1 happened to resolve to the outer table because the nested table has no such cell.)"
+    },
+    {
+     "op": "replace_in_cell table100 row3 col1 ('전화:' -> '〔비공개 값〕'), applied but DEFECTIVE",
+     "why": "Applied as set-cell with the full new text '〔비공개 값〕<TAB x4>FAX:'. The tool puts the text into <hp:t>.text but keeps the original four <hp:tab/> children after it, giving <hp:t>〔비공개 값〕[4 literal TAB chars]FAX:<hp:tab/><hp:tab/><hp:tab/><hp:tab/></hp:t>: the 'FAX:' label now sits before the tab stops and the cell has both literal tabs and tab elements; leading two spaces lost. Counted as not clean."
+    }
+   ],
+   "notes": "Run 1 without flags: the tool's pre-write budget guard rejected 6 of 21 values and aborted the whole run without writing any file ('입력 전 글자수 예산 검사 실패': address 35 chars > max 30; 사 업 명 21>9; 발주처 8>6; 계약금액 7>6; 완료일자 11>8; 입찰공고번호 15>11), because the budget is derived from the blank cell's width/font estimate. The saved output was therefore produced with the tool's own --allow-over-budget flag (documented as 'only when the user accepts the risk'); long values may overflow cells in Hangul (not checked). Addressing: --cell table,row,col=text with table = document-order index over ALL tables including nested (127 in this file; I translated the task's top-level/nested addresses to flat indices with scripts_bench/mkargs.py using lxml) and row/col = logical cellAddr rowAddr/colAddr (this part matches the task's unfolded grid, better than hwpx-skill). Nested table cells are reachable (5 total cells of the 수행실적 총괄표 nested table and the PM-below cell verified in output by cellAddr), but the lookup ambiguity above can misdirect writes. replace_in_cell was emulated by set-cell with full new cell text (5 ops: 전화, 설립년도, 동의, 합계 명수, 공고번호). Package handling: only Contents/section0.xml differs from input (12 other entries byte-identical, zip entry count unchanged), validate.py reports 'All structural checks passed', but linesegarray count drops from 9384 to 9342 (edited paragraphs lose their line cache, by design). First-run format of edited cells is kept (charPrIDRef of first run). Hangul rendering not checked."
+  }
+ },
+ "ergonomics": "Short, readable CLI and clear Korean guard messages with cell coordinates and budgets; slot keys (hwpx_slots.py) are a nice idea but use the same flat table index. The budget guard is aggressive for empty form cells and all-or-nothing, which makes bulk form filling fail until the override flag is used. The nested-table lookup bug (first matching cellAddr anywhere under the table) makes tables that contain nested tables unsafe without verification; the tool prints no per-cell result so the misdirection is only visible by reading the output back. SKILL.md is 40 KB of guidance that an agent must digest; the actual editor is ~1000 lines of lxml and is small, so in practice it equals 'hand XML editing with helper scripts'.",
+ "repro": [
+  "cd tools/extras/hwpxskill",
+  ".venv/Scripts/python.exe -I scripts_bench/mkargs.py work/cells_all.json   (task address -> flat table index)",
+  ".venv/Scripts/python.exe -I scripts_bench/run_edit.py <abs path>/C.hwpx   (default run: guard aborts, 6 over-budget values, no file)",
+  ".venv/Scripts/python.exe -I scripts_bench/run_edit.py <abs path>/C.hwpx --allow-over-budget   (writes output with 21 cell edits)",
+  "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/validate.py <abs path>/C.hwpx"
+ ]
+}

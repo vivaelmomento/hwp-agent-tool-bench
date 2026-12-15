@@ -1,0 +1,53 @@
+{
+ "tool": "Dayoooun/hwpx-mcp (@kimdayoun/hwpx-mcp, mcp-server/)",
+ "version": "v0.3.7, commit e6803725be68f7d997d19925ca654c911ea4ba60 (git tag v0.3.7; GitHub release source, built locally with tsc)",
+ "interface": "mcp (stdio JSON-RPC driven by own script tools/extras/hwpx-mcp/scripts/call1.mjs; not added to any Claude config)",
+ "install": {
+  "how": "git clone + git checkout v0.3.7; cd mcp-server; npm install --ignore-scripts; npx tsc (devDependency typescript, local)",
+  "seconds": 20,
+  "problems": "None. Native hwp2pdf (macOS Objective-C) not built (not needed). Root package.json is a VS Code extension (different package); the MCP server lives in mcp-server/."
+ },
+ "network_findings": "No install/postinstall scripts (only prepublishOnly/build/test). Only network call in source: fetch() to https://mermaid.ink/img/... in HwpxDocument.ts/index.ts, used solely by the render_mermaid tools (sends a compressed Mermaid diagram text to a third party); never called. child_process spawn only in PdfExport.ts to launch the macOS native hwp2pdf binary (not built, not called). No telemetry, no update check, no home-folder scanning found by grep.",
+ "docs": {
+  "C": {
+   "status": "partial",
+   "output": "outputs/extras/hwpx-mcp/C.hwpx",
+   "seconds": 2,
+   "ops_total": 22,
+   "ops_done": 16,
+   "ops_failed": [
+    {
+     "op": "set_cell table102 nested[0,0,0] row1 col0 (일련번호)",
+     "why": "Nested tables are not addressable: get_table/get_table_cell/update_table_cell/search_text/find_cell_by_label only see the outer 1x1 cell; nested-table text is not indexed (search for 발주처 finds only table 103/106). update_table_cell probe on table 102 row1 col1 returned {\"error\":\"Failed to update cell\"}."
+    },
+    {
+     "op": "set_cell table102 nested row1 col1 (사 업 명)",
+     "why": "same as above"
+    },
+    {
+     "op": "set_cell table102 nested row1 col2 (발주처)",
+     "why": "same as above"
+    },
+    {
+     "op": "set_cell table102 nested row1 col3 (계약금액)",
+     "why": "same as above"
+    },
+    {
+     "op": "set_cell table102 nested row1 col4 (완료일자)",
+     "why": "same as above"
+    },
+    {
+     "op": "set_cell table104 nested[row2] row1 col4 (PM 아래 칸)",
+     "why": "nested org-chart table not addressable"
+    }
+   ],
+   "notes": "Addressing: section_index + table_index (top-level order, matches the dump numbering 0..113) + row/col as PHYSICAL cell position in that row (not the unfolded grid; worked here because the target tables have no row-spans before the target). The 16 'done' ops reported success, but one is defective: replace_text_in_cell on table100 row3 col1 ('전화:' -> '〔비공개 값〕') leaves the original <hp:t> with its 4 <hp:tab/> and FAX: untouched and ADDS a second <hp:t>'  〔비공개 값〕FAX:'</hp:t> in the same run, so the cell text is duplicated and the tabs are lost in the new copy (verified by unzipping the saved file; this is a read-only check, no edit). The other 3 replace_text_in_cell calls on plain single-run text (년 월 -> 〔비공개 값〕, 총 OO 명, 제 호) and the '□ 동의' -> '■ 동의' and '□ 업체명:' replacements wrote clean single <hp:t>. The 5-of-5 '□ 업체명:' elsewhere stayed untouched (cell-scoped). update_table_cell kept the existing run charPrIDRef and paragraph; empty cells got a run (charPrIDRef 81/etc. inherited from the cell paragraph). Saved zip has 3 extra directory entries (Contents/, BinData/, Scripts/) versus input; integrity_verified=true reported by the tool. Rendering/openability in Hangul not checked (lead's job). The 16 counted as done includes the tab-corrupted replace op as 'applied but defective'; strictly 15 clean."
+  }
+ },
+ "ergonomics": "Good for flat form tables: get_table_map, find_cell_by_label, fill_by_path (label > right) and update_table_cell are agent-friendly; JSON results with clear messages ('Replaced 1 occurrence(s) in cell [3, 1]'). Weak points: get_table output is very verbose (full style per cell), error messages are bare ('Failed to update cell'), no nested-table support in read or write paths, replace in multi-<hp:t>/tab runs duplicates text. 125 tools in the list, which is a lot of context for an agent.",
+ "repro": [
+  "cd tools/extras/hwpx-mcp && node scripts/call1.mjs work/s4.json work/s4.out.json   (all 16 ops + save)",
+  "node scripts/call1.mjs work/s2.json work/s2.out.json   (shows nested tables are not reachable)",
+  "node scripts/call1.mjs work/s5.json work/s5.out.json   (reopen saved output and read back; probe nested update error)"
+ ]
+}

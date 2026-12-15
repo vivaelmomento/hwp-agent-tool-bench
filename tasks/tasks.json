@@ -1,0 +1,811 @@
+{
+ "schema": 1,
+ "rules": "tasks/TASKS.md 참조. 출력은 outputs/<도구>/<output> 한 파일. 입력 파일은 고치지 않는다.",
+ "A": {
+  "input": "inputs/A_form.hwp",
+  "output": "A.hwp",
+  "summary": "HWP 빈 양식의 값 칸 6곳을 채운다. 여러 문단이 들어가는 큰 셀 1곳 포함.",
+  "ops": [
+   {
+    "op": "set_cell",
+    "table": 1,
+    "nested": [],
+    "row": 1,
+    "col": 1,
+    "label": "'기업명' 오른쪽 칸",
+    "value": "〔비공개 값: 9자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 1,
+    "nested": [],
+    "row": 1,
+    "col": 3,
+    "label": "'대표자' 오른쪽 칸",
+    "value": "〔비공개 값: 3자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 1,
+    "nested": [],
+    "row": 2,
+    "col": 1,
+    "label": "'외주내용' 오른쪽 칸",
+    "value": "〔비공개 값: 94자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 1,
+    "nested": [],
+    "row": 3,
+    "col": 1,
+    "label": "'사용목적' 오른쪽 칸",
+    "value": "〔비공개 값: 80자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 1,
+    "nested": [],
+    "row": 5,
+    "col": 1,
+    "label": "'사용결과' 오른쪽 칸",
+    "value": "〔비공개 값: 17문단 836자〕",
+    "note": "안내 문구 2줄(*물품/서비스…, *활용 성과…)을 지우고 넣는다. 줄바꿈(\\n)마다 문단 하나."
+   },
+   {
+    "op": "set_cell",
+    "table": 2,
+    "nested": [],
+    "row": 0,
+    "col": 1,
+    "label": "아래 서명 표 '대표자:' 오른쪽 칸",
+    "value": "〔비공개 값: 3자〕"
+   }
+  ],
+  "optional": [
+   {
+    "op": "insert_image",
+    "where": "'사용결과' 칸 맨 끝",
+    "file": "tasks/sample_photo.png",
+    "note": "그림 삽입 능력 확인용. 못 하면 실패로 기록."
+   }
+  ]
+ },
+ "B": {
+  "input": "inputs/B_blank.hwp",
+  "output": "B.hwp",
+  "summary": "1×1 바깥 표 안에 든 13×9 중첩 표의 값 칸 17곳을 채우고, 한 칸의 일부 문자열만 바꾼다. '증 명 서 발급기관' 구역은 건드리지 않는다.",
+  "blanked_cells": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    8,
+    6
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    8,
+    8
+   ]
+  ],
+  "ops": [
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 0,
+    "col": 2,
+    "label": "'업체명' 오른쪽 칸",
+    "value": "〔비공개 값: 9자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 0,
+    "col": 7,
+    "label": "'대 표 자' 오른쪽 칸",
+    "value": "〔비공개 값: 3자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 1,
+    "col": 2,
+    "label": "'영업소재지' 오른쪽 칸",
+    "value": "〔비공개 값: 25자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 1,
+    "col": 7,
+    "label": "'전화번호' 오른쪽 칸",
+    "value": "〔비공개 값: 11자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 2,
+    "col": 2,
+    "label": "'사업자번호' 오른쪽 칸",
+    "value": "〔비공개 값: 12자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 2,
+    "col": 7,
+    "label": "'법인등록번호' 오른쪽 칸",
+    "value": "〔비공개 값: 14자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 3,
+    "col": 2,
+    "label": "'증명서 용도' 오른쪽 칸",
+    "value": "입찰 및 제안서 심사 제출용"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 3,
+    "col": 7,
+    "label": "'제 출 처' 오른쪽 칸",
+    "value": "〔비공개 값: 10자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 4,
+    "col": 2,
+    "label": "'사 업 명' 오른쪽 칸",
+    "value": "〔비공개 값: 50자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 5,
+    "col": 2,
+    "label": "'사업개요' 오른쪽 칸",
+    "value": "〔비공개 값: 158자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 8,
+    "col": 1,
+    "label": "'계약번호' 아래 칸",
+    "value": "〔비공개 값: 4자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 8,
+    "col": 2,
+    "label": "'계약일자' 아래 칸",
+    "value": "〔비공개 값: 11자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 8,
+    "col": 3,
+    "label": "'계약기간' 아래 칸",
+    "value": "〔비공개 값: 24자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 8,
+    "col": 5,
+    "label": "'계약금액' 아래 칸",
+    "value": "〔비공개 값: 12자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 8,
+    "col": 6,
+    "label": "'완료일자' 아래 칸",
+    "value": "〔비공개 값: 11자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 8,
+    "col": 7,
+    "label": "'지분율(%)' 아래 칸",
+    "value": "〔비공개 값: 3자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 8,
+    "col": 8,
+    "label": "'실적(원)' 아래 칸",
+    "value": "〔비공개 값: 11자〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "table": 0,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 4,
+    "col": 7,
+    "label": "'구  분' 오른쪽 칸의 첫 줄",
+    "find": "소프트웨어개발 (    )",
+    "replace": "소프트웨어개발 ( O )",
+    "note": "같은 칸의 나머지 세 줄(유지관리ㆍ운영위탁, 컨설팅, 기타)은 그대로 둔다."
+   }
+  ]
+ },
+ "C": {
+  "input": "inputs/C_rfp.hwpx",
+  "output": "C.hwpx",
+  "summary": "103쪽 HWPX 제안요청서의 별지 서식 5곳을 채운다. 중첩 표, 칸 일부만 바꾸기, 체크 표시 포함.",
+  "ops": [
+   {
+    "op": "set_cell",
+    "table": 100,
+    "nested": [],
+    "row": 0,
+    "col": 1,
+    "label": "일반현황 '회   사   명' 오른쪽 칸",
+    "value": "〔비공개 값: 9자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 100,
+    "nested": [],
+    "row": 0,
+    "col": 3,
+    "label": "일반현황 '대 표 자' 오른쪽 칸",
+    "value": "〔비공개 값: 3자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 100,
+    "nested": [],
+    "row": 1,
+    "col": 1,
+    "label": "일반현황 '사 업  분 야' 오른쪽 칸",
+    "value": "〔비공개 값: 17자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 100,
+    "nested": [],
+    "row": 2,
+    "col": 1,
+    "label": "일반현황 '주        소' 오른쪽 칸",
+    "value": "〔비공개 값: 41자〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "table": 100,
+    "nested": [],
+    "row": 3,
+    "col": 1,
+    "label": "일반현황 '연   락   처' 오른쪽 칸",
+    "find": "〔비공개 값: 3자〕",
+    "replace": "〔비공개 값: 15자〕",
+    "note": "뒤의 탭과 'FAX:'는 그대로 둔다."
+   },
+   {
+    "op": "replace_in_cell",
+    "table": 100,
+    "nested": [],
+    "row": 4,
+    "col": 1,
+    "label": "일반현황 '회사설립년도' 오른쪽 칸",
+    "find": "년        월",
+    "replace": "〔비공개 값: 8자〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "table": 102,
+    "nested": [],
+    "row": 0,
+    "col": 0,
+    "label": "'수행실적 총괄표(최근 3년)' 제목 바로 아래 '□ 업체명:' 줄",
+    "find": "□ 업체명:",
+    "replace": "〔비공개 값: 16자〕",
+    "note": "문서에 '□ 업체명:'이 5번 나온다. 수행실적 총괄표의 것만 바꾼다."
+   },
+   {
+    "op": "set_cell",
+    "table": 102,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 1,
+    "col": 0,
+    "label": "총괄표 첫 데이터 행 '일련번호'",
+    "value": "〔비공개 값: 1자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 102,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 1,
+    "col": 1,
+    "label": "총괄표 첫 데이터 행 '사 업 명'",
+    "value": "〔비공개 값: 26자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 102,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 1,
+    "col": 2,
+    "label": "총괄표 첫 데이터 행 '발주처'",
+    "value": "〔비공개 값: 10자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 102,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 1,
+    "col": 3,
+    "label": "총괄표 첫 데이터 행 '계약금액(천원)'",
+    "value": "〔비공개 값: 7자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 102,
+    "nested": [
+     {
+      "row": 0,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 1,
+    "col": 4,
+    "label": "총괄표 첫 데이터 행 '용역이행 또는 납품완료일자'",
+    "value": "〔비공개 값: 11자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 68,
+    "nested": [],
+    "row": 2,
+    "col": 0,
+    "label": "개인정보 수집 동의서 첫 데이터 행 '업체명'",
+    "value": "〔비공개 값: 9자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 68,
+    "nested": [],
+    "row": 2,
+    "col": 1,
+    "label": "개인정보 수집 동의서 첫 데이터 행 '성명'",
+    "value": "〔비공개 값: 3자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 68,
+    "nested": [],
+    "row": 2,
+    "col": 2,
+    "label": "개인정보 수집 동의서 첫 데이터 행 '직위'",
+    "value": "〔비공개 값: 4자〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "table": 68,
+    "nested": [],
+    "row": 2,
+    "col": 3,
+    "label": "개인정보 수집 동의서 첫 데이터 행 '동의여부'",
+    "find": "〔비공개 값: 4자〕",
+    "replace": "〔비공개 값: 4자〕",
+    "note": "'□ 동의 / □ 거부'가 8행에 되풀이된다. 첫 데이터 행만 바꾼다."
+   },
+   {
+    "op": "set_cell",
+    "table": 104,
+    "nested": [
+     {
+      "row": 2,
+      "col": 0,
+      "index": 0
+     }
+    ],
+    "row": 1,
+    "col": 4,
+    "label": "조직 구성도 '사업관리자(PM)' 바로 아래 칸",
+    "value": "〔비공개 값: 3자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 104,
+    "nested": [],
+    "row": 5,
+    "col": 1,
+    "label": "기술인력 참여현황 '수행책임자' 행 '성명'",
+    "value": "〔비공개 값: 3자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 104,
+    "nested": [],
+    "row": 5,
+    "col": 2,
+    "label": "기술인력 참여현황 '수행책임자' 행 '본사업 참여직위'",
+    "value": "〔비공개 값: 2자〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "table": 104,
+    "nested": [],
+    "row": 9,
+    "col": 1,
+    "label": "기술인력 참여현황 '합계' 오른쪽 칸",
+    "find": "총 OO 명",
+    "replace": "〔비공개 값: 5자〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "table": 113,
+    "nested": [],
+    "row": 0,
+    "col": 1,
+    "label": "'입찰공고번호' 오른쪽 칸",
+    "find": "〔비공개 값: 5자〕",
+    "replace": "〔비공개 값: 17자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 113,
+    "nested": [],
+    "row": 1,
+    "col": 1,
+    "label": "'입  찰  건  명' 오른쪽 칸",
+    "value": "〔비공개 값: 17자〕"
+   }
+  ]
+ },
+ "D1": {
+  "input": "inputs/D1_summary.hwp",
+  "output": "D1.hwp",
+  "summary": "8×8 실적 표의 둘째 데이터 행을 채우고 합계 행을 고친 뒤, '계' 행 바로 위에 행 하나를 추가한다.",
+  "ops": [
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [],
+    "row": 2,
+    "col": 1,
+    "label": "둘째 데이터 행 '연 번'",
+    "value": "〔비공개 값: 1자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [],
+    "row": 2,
+    "col": 2,
+    "label": "둘째 데이터 행 '용역명'",
+    "value": "〔비공개 값: 22자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [],
+    "row": 2,
+    "col": 3,
+    "label": "둘째 데이터 행 '사업개요'",
+    "value": "〔비공개 값: 45자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [],
+    "row": 2,
+    "col": 4,
+    "label": "둘째 데이터 행 '사업기간'",
+    "value": "〔비공개 값: 3문단 19자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [],
+    "row": 2,
+    "col": 5,
+    "label": "둘째 데이터 행 '계약금액'",
+    "value": "〔비공개 값: 9자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [],
+    "row": 2,
+    "col": 6,
+    "label": "둘째 데이터 행 '발주처'",
+    "value": "〔비공개 값: 10자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [],
+    "row": 7,
+    "col": 1,
+    "label": "'계' 행 건수",
+    "value": "〔비공개 값: 2자〕"
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [],
+    "row": 7,
+    "col": 5,
+    "label": "'계' 행 금액",
+    "value": "〔비공개 값: 9자〕"
+   },
+   {
+    "op": "insert_row",
+    "table": 0,
+    "below_row": 6,
+    "label": "마지막 빈 데이터 행(6행) 아래, '계' 행 위",
+    "note": "새 행은 왼쪽 세로 병합 칸('신기술 기반 솔루션 도입')에 포함되어야 한다."
+   },
+   {
+    "op": "set_cell",
+    "table": 0,
+    "nested": [],
+    "row": 7,
+    "col": 1,
+    "label": "새로 추가한 행의 '연 번' (추가 뒤 행 번호 7, '계'는 8행으로 밀림)",
+    "value": "〔비공개 값: 1자〕"
+   }
+  ],
+  "note": "행 추가를 못 하는 도구는 앞의 8개 칸만 채운 결과를 내고 행 추가는 실패로 기록한다."
+ },
+ "D2": {
+  "input": "inputs/D2_career.hwp",
+  "output": "D2.hwp",
+  "summary": "57행 표에서 체크 기호 하나를 바꾸고, 세 칸에 되풀이되는 문자열을 모두 바꾼다.",
+  "ops": [
+   {
+    "op": "replace_in_cell",
+    "table": 0,
+    "nested": [],
+    "row": 1,
+    "col": 3,
+    "label": "'서비스유형' 오른쪽 칸의 첫 줄",
+    "find": "⧠ 앱·웹 개발 및 고도화",
+    "replace": "☑ 앱·웹 개발 및 고도화",
+    "note": "같은 칸의 다른 줄과 이미 있는 ☑는 그대로 둔다."
+   },
+   {
+    "op": "replace_all",
+    "find": "〔비공개 값: 20자〕",
+    "replace": "〔비공개 값: 20자〕",
+    "expect_count": 3
+   }
+  ]
+ },
+ "E": {
+  "input": "inputs/E_plan.hwp",
+  "output": "E.hwp",
+  "summary": "9.9MB, 10쪽, 그림이 많은 사업계획서. (1) 전체 텍스트 읽기 시간을 잰다. (2) 본문 문단 하나에 문장을 덧붙여 저장한다.",
+  "ops": [
+   {
+    "op": "read_all_text",
+    "note": "전체 텍스트 추출에 걸린 시간(초)과 글자 수를 기록한다."
+   },
+   {
+    "op": "replace_all",
+    "find": "〔비공개 값: 23자〕",
+    "replace": "〔비공개 값: 91자〕",
+    "expect_count": 1
+   }
+  ]
+ },
+ "public_note": "공개본이다. value/find/replace는 글자 수만 남기고 가렸다. 양식에 원래 있는 문구는 그대로 뒀다."
+}

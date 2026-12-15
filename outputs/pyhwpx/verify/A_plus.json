@@ -1,0 +1,150 @@
+{
+ "tool": "pyhwpx",
+ "doc": "A",
+ "file": "outputs/pyhwpx/A_plus.hwp",
+ "exists": true,
+ "bytes": 53248,
+ "hangul": {
+  "opened": true,
+  "open_s": 0.04,
+  "dialogs": [],
+  "error": null,
+  "pages": 2,
+  "text_chars": 1200,
+  "render_s": 0.2
+ },
+ "pages_base": 1,
+ "pixels": {
+  "pages_base": 1,
+  "pages_out": 2,
+  "changed": [
+   {
+    "page": 1,
+    "ratio": 0.13171,
+    "bbox": [
+     88,
+     251,
+     820,
+     1205
+    ]
+   }
+  ],
+  "max_ratio": 0.13171,
+  "changed_pages": [
+   1
+  ]
+ },
+ "tables_base": 3,
+ "tables_out": 3,
+ "ops": {
+  "ops_total": 6,
+  "ops_ok": 6,
+  "ops_exact": 6,
+  "results": [
+   {
+    "op": "set_cell",
+    "key": "t1/r1c1",
+    "label": "'기업명' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t1/r1c3",
+    "label": "'대표자' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t1/r2c1",
+    "label": "'외주내용' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t1/r3c1",
+    "label": "'사용목적' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t1/r5c1",
+    "label": "'사용결과' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t2/r0c1",
+    "label": "아래 서명 표 '대표자:' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   }
+  ],
+  "failed": [],
+  "whitespace_only": [],
+  "unexpected_changes": 0,
+  "unexpected_examples": [],
+  "pics_base": 0,
+  "pics_out": 0
+ },
+ "format": {
+  "cells_same_format": 4,
+  "cells_format_changed": 2,
+  "examples": [
+   {
+    "key": "t1/r2c1",
+    "blank_cell": [
+     {
+      "height": "1300",
+      "color": "#000000",
+      "shade": "none",
+      "bold": false,
+      "italic": false,
+      "font": "한양중고딕",
+      "align": "CENTER"
+     }
+    ],
+    "filled": [
+     {
+      "height": "1300",
+      "color": "#000000",
+      "shade": "none",
+      "bold": false,
+      "italic": false,
+      "font": "한양중고딕",
+      "align": "JUSTIFY"
+     }
+    ]
+   },
+   {
+    "key": "t1/r3c1",
+    "blank_cell": [
+     {
+      "height": "1400",
+      "color": "#000000",
+      "shade": "none",
+      "bold": false,
+      "italic": false,
+      "font": "한양중고딕",
+      "align": "CENTER"
+     }
+    ],
+    "filled": [
+     {
+      "height": "1400",
+      "color": "#000000",
+      "shade": "none",
+      "bold": false,
+      "italic": false,
+      "font": "한양중고딕",
+      "align": "JUSTIFY"
+     }
+    ]
+   }
+  ]
+ }
+}

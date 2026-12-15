@@ -1,0 +1,152 @@
+{
+ "tool": "rhwp",
+ "doc": "E",
+ "file": "outputs/rhwp/E.hwp",
+ "exists": true,
+ "format_changed": false,
+ "bytes": 10048512,
+ "hangul": {
+  "opened": true,
+  "open_s": 0.06,
+  "dialogs": [],
+  "error": null,
+  "pages": 11,
+  "text_chars": 9847,
+  "render_s": 2.18
+ },
+ "pages_base": 10,
+ "pixels": {
+  "pages_base": 10,
+  "pages_out": 11,
+  "changed": [
+   {
+    "page": 3,
+    "ratio": 0.25321,
+    "bbox": [
+     88,
+     267,
+     821,
+     1162
+    ]
+   },
+   {
+    "page": 4,
+    "ratio": 0.13049,
+    "bbox": [
+     87,
+     109,
+     822,
+     1172
+    ]
+   },
+   {
+    "page": 5,
+    "ratio": 0.2685,
+    "bbox": [
+     87,
+     108,
+     823,
+     1172
+    ]
+   },
+   {
+    "page": 6,
+    "ratio": 0.31605,
+    "bbox": [
+     88,
+     108,
+     823,
+     1166
+    ]
+   },
+   {
+    "page": 7,
+    "ratio": 0.27304,
+    "bbox": [
+     88,
+     109,
+     821,
+     1158
+    ]
+   },
+   {
+    "page": 8,
+    "ratio": 0.28613,
+    "bbox": [
+     87,
+     108,
+     821,
+     1177
+    ]
+   },
+   {
+    "page": 9,
+    "ratio": 0.25586,
+    "bbox": [
+     87,
+     108,
+     821,
+     1177
+    ]
+   },
+   {
+    "page": 10,
+    "ratio": 0.18914,
+    "bbox": [
+     88,
+     108,
+     823,
+     1174
+    ]
+   }
+  ],
+  "max_ratio": 0.31605,
+  "changed_pages": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ "vs_hangul_typed": {
+  "pages_base": 11,
+  "pages_out": 11,
+  "changed_pages": [],
+  "max_ratio": 0.0
+ },
+ "tables_base": 26,
+ "tables_out": 26,
+ "ops": {
+  "ops_total": 1,
+  "ops_ok": 1,
+  "ops_exact": 1,
+  "results": [
+   {
+    "op": "read_all_text",
+    "result": "n/a"
+   },
+   {
+    "op": "replace_all",
+    "find": "〔가림〕",
+    "expected_hits": 1,
+    "replaced": 1,
+    "result": "exact"
+   }
+  ],
+  "failed": [],
+  "whitespace_only": [],
+  "unexpected_changes": 0,
+  "unexpected_examples": [],
+  "pics_base": 22,
+  "pics_out": 22
+ },
+ "format": {
+  "cells_same_format": 0,
+  "cells_format_changed": 0,
+  "examples": []
+ }
+}

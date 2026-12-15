@@ -1,0 +1,34 @@
+{
+ "tool": "jkf87/hwpx-skill (scripts/fill_hwpx.py, the skill's form-fill CLI)",
+ "version": "v1.19.0, commit 8c0179c9fb76050ba92168747084344ddcddffd2 (git tag v1.19.0)",
+ "interface": "cli (python scripts/fill_hwpx.py fill --cells cells.json); skill is not installed into Claude",
+ "install": {
+  "how": "git clone + git checkout v1.19.0; python -m venv tools/extras/hwpx-skill/.venv (no pip install needed: fill_hwpx.py uses only the Python standard library; requirements-one-shot.txt (lxml, jsonschema, Pillow, pywin32) belong to the new-document pipeline and were not installed)",
+  "seconds": 10,
+  "problems": "None."
+ },
+ "network_findings": "Grepped scripts/*.py for requests/urllib/urlopen/socket/http.client/subprocess/os.system. fill_hwpx.py, secure_fill.py, atomic_io.py, hwpx_helpers.py, package_inspection.py: none. Hits (subprocess/urllib-style) exist in build_hwpx.py, convert_hwp.py, hancom_worker.py, render_hwpx.py, md2hwpx.py, html2hwpx.py, research_plan.py, typeset.py etc. (launching Hangul COM/rhwp/node renderers); none of these were run. No install scripts (no setup.py/pyproject install hooks; the skill is plain scripts). Hangul/COM paths (convert_hwp_hancom.ps1, hancom_worker.py, render_hwpx.py) deliberately not executed per rules.",
+ "docs": {
+  "C": {
+   "status": "partial",
+   "output": "outputs/extras/hwpx-skill/C.hwpx",
+   "seconds": 1,
+   "ops_total": 22,
+   "ops_done": 21,
+   "ops_failed": [
+    {
+     "op": "replace_in_cell table102 '□ 업체명:' -> '〔비공개 값〕'",
+     "why": "The skill has no cell-scoped substring replace. 'replace --map' is document-global and '□ 업체명:' occurs 5 times (and the paragraph's trailing-space context is identical to 3 other occurrences), so it cannot be limited to the 수행실적 총괄표 cell. The only cell-level primitive (fill --cells) overwrites the whole cell text, and that outer cell also holds the title and notes paragraphs around the nested table, so it was not used. Not attempted to avoid wrecking the cell."
+    }
+   ],
+   "notes": "How it works: fill_hwpx.py is a regex tokenizer + string-splice patcher; only Contents/section0.xml is rewritten, all other 12 zip entries are byte-identical (verified), mimetype order preserved, and 'fill_hwpx.py check --strict' on the output returned ok=true. This is the skill's own non-trivial helper (not hand XML editing), but the skill is basically XML text patching with convenience wrappers. Addressing: --cells [{table,row,col,value}] where 'table' is the document-order index of ALL tables including nested ones (127 in this file, vs 114 top-level) and row/col are physical positions (index among the row's cells, not the unfolded grid). So the task addresses had to be translated: I wrote tools/extras/hwpx-skill/scripts_bench/mkcells.py, which imports the skill's own scan_xml/descendants to map top-level and nested table addresses to the flat index and logical col to physical index (e.g. nested PM-below cell is physical col 3, flat table 113). With that, nested tables WERE writable (5 cells of the 수행실적 총괄표 nested table and the PM cell in the org-chart nested table verified at cellAddr positions in the output XML), unlike hwpx-mcp. replace_in_cell was emulated by set-cell with the full new cell text (computed from the dump text): 전화/설립년도/동의/합계 명수/공고번호 (5 ops). Side effects seen in output XML: (1) the 전화 cell lost its leading two spaces and the 4 <hp:tab/> elements became 4 literal TAB characters inside <hp:t> ('〔비공개 값〕<TAB x4>FAX:'), Hangul may render those differently from real tab stops; (2) <hp:linesegarray> was removed from every edited paragraph (by design, forces re-layout); (3) the replaced runs keep their charPrIDRef (font/size unchanged); (4) multi-run cells collapse into first run (e.g. '제 호' cell keeps empty second run). Rendering/openability in Hangul is the lead's check."
+  }
+ },
+ "ergonomics": "Simple, deterministic JSON-in/JSON-out CLI; 'fill' prints filled[], unmatched[], cell_errors[] and gives clear index-out-of-range errors in Korean. Weak points: table index counts nested tables in document order (differs from common top-level numbering, needs a mapping step), physical rather than logical columns, no cell-scoped find/replace, no way to write multi-paragraph cells except a literal newline in one <hp:t>, tabs flattened. Extremely fast (0.6 s on a 103-page file) and very small footprint; most of the repo (one_shot, gonmun, md2hwpx etc.) is for generating new documents, irrelevant to editing existing forms.",
+ "repro": [
+  "cd tools/extras/hwpx-skill",
+  ".venv/Scripts/python.exe -I scripts_bench/mkcells.py work/cells_all.json   (address translation, then drop the table-107 op by hand -> work/cells.json)",
+  ".venv/Scripts/python.exe -I scripts/fill_hwpx.py fill work/C_rfp.hwpx ../../../outputs/extras/hwpx-skill/C.hwpx --cells work/cells.json",
+  ".venv/Scripts/python.exe -I scripts/fill_hwpx.py check ../../../outputs/extras/hwpx-skill/C.hwpx --strict"
+ ]
+}

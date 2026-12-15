@@ -1,0 +1,116 @@
+{
+ "tool": "kordoc",
+ "doc": "A",
+ "file": "outputs/kordoc/alt/A_fillform.hwpx",
+ "exists": true,
+ "format_changed": true,
+ "bytes": 28734,
+ "hangul": {
+  "opened": true,
+  "open_s": 0.04,
+  "dialogs": [],
+  "error": null,
+  "pages": 3,
+  "text_chars": 1170,
+  "render_s": 0.17
+ },
+ "pages_base": 1,
+ "pixels": {
+  "pages_base": 1,
+  "pages_out": 3,
+  "changed": [
+   {
+    "page": 1,
+    "ratio": 0.1053,
+    "bbox": [
+     112,
+     251,
+     820,
+     965
+    ]
+   }
+  ],
+  "max_ratio": 0.1053,
+  "changed_pages": [
+   1
+  ]
+ },
+ "vs_hangul_typed": {
+  "pages_base": 3,
+  "pages_out": 3,
+  "changed_pages": [
+   2
+  ],
+  "max_ratio": 0.00052
+ },
+ "tables_base": 3,
+ "tables_out": 3,
+ "ops": {
+  "ops_total": 6,
+  "ops_ok": 6,
+  "ops_exact": 5,
+  "results": [
+   {
+    "op": "set_cell",
+    "key": "t1/r1c1",
+    "label": "'기업명' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t1/r1c3",
+    "label": "'대표자' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t1/r2c1",
+    "label": "'외주내용' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t1/r3c1",
+    "label": "'사용목적' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t1/r5c1",
+    "label": "'사용결과' 오른쪽 칸",
+    "result": "whitespace",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t2/r0c1",
+    "label": "아래 서명 표 '대표자:' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   }
+  ],
+  "failed": [],
+  "whitespace_only": [
+   {
+    "op": "set_cell",
+    "key": "t1/r5c1",
+    "label": "'사용결과' 오른쪽 칸",
+    "result": "whitespace",
+    "actual": "〔가림〕"
+   }
+  ],
+  "unexpected_changes": 0,
+  "unexpected_examples": [],
+  "pics_base": 0,
+  "pics_out": 0
+ },
+ "format": {
+  "cells_same_format": 6,
+  "cells_format_changed": 0,
+  "examples": []
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "tool": "treesoop/hwp-mcp",
+ "version": "hwp-mcp 0.4.0 from git main@781fc3fd81a8 (tag v0.4.0 = commit 8571bc5629 + 2 commits touching only README/test/lockfile, no src changes), built with local tsc 5.x. Engines: @rhwp/core 0.7.7 (npm, WASM shipped in the package) for the 36 local tools; rhwp 0.9.1 windows-x86_64 prebuilt release binary (downloaded by hwp-mcp itself, SHA256 2214c5b07408f184...) for the 184 proxied rhwp tools. npm hwp-mcp@0.3.0 (gitHead 3edd0c3, 2026-07-08) predates the rhwp proxy (commit 8571bc5, 2026-11-18): it has only the local tools and .hwpx-only writes, so the advertised .hwp editing (hwp_set_cell / hwp_replace_text / hwp_fill_fields) exists only in 0.4.0, which is not published to npm.",
+ "interface": "mcp",
+ "install": {
+  "how": "git clone https://github.com/treesoop/hwp-mcp tools/hwp-mcp/src; cd src; npm ci --ignore-scripts; npx --no-install tsc -p tsconfig.json; server started as `node dist/server.js` with HWP_MCP_CACHE_DIR=tools/hwp-mcp/cache and PATH prefixed with C:\\Windows\\System32 (engine download happens on first start)",
+  "seconds": 17,
+  "problems": "First engine download failed on Windows: bin.ts extracts the release .zip with spawnSync('tar'), which resolved to Git for Windows' GNU tar -> 'tar: Cannot connect to C: resolve failed'. The server keeps running with only the 36 local tools (no list_changed), the error is visible only via hwp_engine_status/stderr. Fixed by prepending C:\\Windows\\System32 (bsdtar) to PATH for the server process. Timings: npm ci 8s, tsc 4.6s, engine download+verify+start ~3.5s; 77.8 MB rhwp.exe cached under tools/hwp-mcp/cache/rhwp-0.9.1/."
+ },
+ "network_findings": "hwp-mcp package.json: no install/postinstall scripts; lockfile hasInstallScript only for esbuild/fsevents (devDeps of tsx/vitest), skipped by --ignore-scripts. src/: the only network code is src/rhwp/bin.ts fetch() of https://github.com/edwardkim/rhwp/releases/download/v0.9.1/SHA256SUMS.txt and rhwp-v0.9.1-windows-x86_64.zip on first start (disable with HWP_MCP_NO_DOWNLOAD=1 or HWP_MCP_RHWP_BIN); SHA256 is checked against the SUMS file of the same release (integrity, not a signature). It also spawns tar/find for extraction, reads HWP_MCP_* env and LOCALAPPDATA/homedir only to build the default cache path, writes a temp dir under os.tmpdir() and removes it. No telemetry, update check, credential or home-folder scanning found. @rhwp/core: WASM loaded from bytes (fetch path only used when a URL is passed; not used). rhwp.exe (prebuilt, not source-audited): strings contain jsdelivr font CDN URLs (web-font references for SVG/HTML render output) and XML namespaces; no telemetry/update strings. No tool that sends document content anywhere was called (render/import/export-svg/html not used). No token/key env vars passed to the server.",
+ "tool_counts": {
+  "default_curated": "51 (36 local + 15 rhwp) once the engine is ready; 36 before",
+  "full": "220 (36 local + 184 rhwp) with HWP_MCP_PROFILE=full",
+  "needed_profile": "full. Curated has hwp_run_plan/hwp_search, but hwp_set_cell, hwp_replace_text, hwp_export_tables, hwp_insert_row, hwp_insert_picture, hwp_split_paragraph_in_cell, hwp_insert_text_in_cell, hwp_merge_cells, hwp_convert_* are full-only.",
+  "used": [
+   "hwp_engine_status",
+   "hwp_export_plan_schema",
+   "hwp_export_tables",
+   "hwp_search",
+   "hwp_run_plan (set_cell keepStyle, replace_text occurrence, fill_template textRange)",
+   "hwp_set_cell (attempted)",
+   "hwp_split_paragraph_in_cell",
+   "hwp_insert_text_in_cell",
+   "hwp_insert_picture",
+   "hwp_insert_row",
+   "hwp_merge_cells",
+   "hwp_replace_text",
+   "hwp_convert_hwpx",
+   "hwp_convert_hwp5",
+   "hwp_export_text",
+   "read_hwp_text (local)",
+   "hwp_info",
+   "hwp_ir_diff"
+  ]
+ },
+ "docs": {
+  "A": {
+   "status": "done",
+   "output": "outputs/hwp-mcp/A.hwp",
+   "seconds": 1.6,
+   "ops_total": 6,
+   "ops_done": 6,
+   "ops_failed": [],
+   "optional": {
+    "insert_image": "done via hwp_insert_picture (table 1,row 5,col 1,cellPara 16, end offset). Default size = pixels x 75 = 48000x30000 HWPUNIT (about 16.9 x 10.6 cm), not fitted to the cell; changedPages [1] so the photo likely moves to page 2 and may be wider than the cell."
+   },
+   "notes": "5 single-line cells in one atomic hwp_run_plan (set_cell, keepStyle:true, 0.055s). The multi-paragraph cell: hwp_set_cell and run_plan set_cell both reject newlines ('--text 에 줄바꿈·탭은 넣을 수 없습니다'), so it took 1 set_cell + 16 hwp_split_paragraph_in_cell + 14 hwp_insert_text_in_cell = 31 stateless calls (1.45s); the 2 guide lines were removed by set_cell. hwp_export_tables on the output matches all 6 values exactly (paragraph breaks preserved). keepStyle:true chosen to keep the original glyph color; stateless hwp_set_cell has no keepStyle and normalizes text to black/non-italic."
+  },
+  "B": {
+   "status": "done",
+   "output": "outputs/hwp-mcp/B.hwp",
+   "seconds": 0.47,
+   "ops_total": 18,
+   "ops_done": 18,
+   "ops_failed": [],
+   "notes": "Delivered file went through HWP -> HWPX -> HWP5 with the tool's own converters. Direct .hwp editing could only do 1/18: hwp_set_cell addresses top-level tables only ('좌표가 격자를 벗어났습니다 — 표 0 는 1x1 입니다'); the only nested-capable API, hwp_run_plan fill_template with an owner path, refuses this HWP binary table ('paragraph block unsupported at [Paragraph(0), Control(0)]: uninterpreted common tail'). The replace_in_cell works directly with hwp_replace_text because the find string occurs once (dryRun count 1). Route used: hwp_convert_hwpx (verify identical, diffCount 0) -> hwp_run_plan fill_template, 17 textRange bindings into nested cells (path [paragraph 0, control 0, cell 0, paragraph 1, control 0, cell n, paragraph 0], relative to scope.start=1) -> hwp_replace_text -> hwp_convert_hwp5 (verify identical). hwp_export_tables on the output: all 17 values exact, cell (4,7) first line changed and the other 3 lines intact. File size 54,784 -> 12,800 bytes; hwp_ir_diff against the direct partial shows differences only in the filled cells (69 diffs, pageCount 1/1). The direct partial (1/18, format-preserving) is kept at tools/hwp-mcp/work/B_direct_partial.hwp. 증명서 발급기관 cells untouched."
+  },
+  "C": {
+   "status": "done",
+   "output": "outputs/hwp-mcp/C.hwpx",
+   "seconds": 4.49,
+   "ops_total": 22,
+   "ops_done": 22,
+   "ops_failed": [],
+   "notes": "16 top-level ops in one hwp_run_plan (2.5s): set_cell keepStyle:true + replace_text with occurrence taken from hwp_search (□ 업체명: occurrence 3, 년        월 occurrence 1, □ 동의 occurrence 0; others unique). 6 nested cells via two fill_template plans (fill_template must be the only step in a plan), ~1s each. hwp_export_tables on the output shows every expected value; 'FAX:' tab tail and the other 7 '□ 동의 / □ 거부' rows intact. Output 1,327,957 -> 1,224,775 bytes (HWPX re-serialized by rhwp)."
+  },
+  "D1": {
+   "status": "done",
+   "output": "outputs/hwp-mcp/D1.hwp",
+   "seconds": 0.43,
+   "ops_total": 10,
+   "ops_done": 10,
+   "ops_failed": [],
+   "notes": "7 single-line cells in one run_plan; (2,4) '〔비공개 값〕\\n~\\n〔비공개 값〕' needed set_cell + 2 split + 2 insert calls. hwp_insert_row (table 0, row 6, below) added the row but did NOT extend the left vertical merge (rowSpan stayed 6, new row got its own empty col-0 cell). Extended with a second call hwp_merge_cells (1,0)-(7,0) -> rowSpan 7. Final grid 9x8, row 7 '연 번'=7, row 8 = 계 / N건 / 〔비공개 값〕. Un-merged intermediate: tools/hwp-mcp/work/D1_step008.hwp."
+  },
+  "D2": {
+   "status": "done",
+   "output": "outputs/hwp-mcp/D2.hwp",
+   "seconds": 0.18,
+   "ops_total": 2,
+   "ops_done": 2,
+   "ops_failed": [],
+   "notes": "replace_in_cell via hwp_replace_text (find string unique, dryRun count 1); replace_all replacedCount 3 = expect_count 3. hwp_search on output: 3 hits of the new string, 1 hit of '☑ 앱·웹 개발 및 고도화'. Existing ☑ marks untouched (not replaced)."
+  },
+  "E": {
+   "status": "done",
+   "output": "outputs/hwp-mcp/E.hwp",
+   "seconds": 0.52,
+   "ops_total": 2,
+   "ops_done": 2,
+   "ops_failed": [],
+   "notes": "read_all_text: rhwp hwp_export_text 0.315s, 9,324 chars incl. table text, pageCount 11 per rhwp layout (task says 10 in Hangul). Local read_hwp_text (WASM) 0.307s, 3,933 chars (body only, tables excluded). replace_all: hwp_replace_text 0.207s, replacedCount 1 = expect 1, changedPages [2]; rhwp hwp_info pageCount 11 -> 12 after the edit (rhwp's own pagination; Hangul page count to be checked). Size 10,146,304 -> 10,048,512 bytes."
+  }
+ },
+ "ergonomics": "Good: every rhwp tool returns a JSON envelope (oldText/newText, replacedCount, changedPages, outputFormat, untrustedContent flags), almost every edit has dryRun, and coordinates are the same grid as hwp_export_tables (= the dump), so top-level cells are trivial. hwp_search returns cell/cellPath addresses even for nested cells, and hwp_run_plan replace_text has 'occurrence', which solved the repeated-string cases in C. Plain errors are clear (grid size, newline rejected, exit codes). Weak: (1) no set_cell for nested tables; the only way is run_plan fill_template with an owner path whose semantics are undocumented (path is relative to scope.start; absolute gives 'target is not a source-owned paragraph'; paragraph 0 is rejected as 'section/multicolumn paragraph boundary'), and it fails on some HWP binary tables ('uninterpreted common tail'). (2) set_cell rejects \\n, so multi-paragraph cells cost 2 calls per extra paragraph. (3) stateless tools write a new file per call, so agents must chain paths (a session API hwp_open/hwp_doc_* exists). (4) stateless hwp_set_cell lacks keepStyle and recolors text black. (5) insert_row does not extend vertical merges. (6) 51 vs 220 matters: default curated profile cannot export tables JSON, insert rows/pictures, or call hwp_set_cell/hwp_replace_text; HWP_MCP_PROFILE=full is needed, and 220 tool schemas are a lot of context. The 36 local tools are .hwpx-only writers built on regex over section XML (non-greedy <hp:tbl>...</hp:tbl>, unsafe for nested tables); not used for edits.",
+ "repro": [
+  "cd tools/hwp-mcp && node scripts/01_engine_and_tools.mjs            # without PATH fix: engine fails 'tar: Cannot connect to C: resolve failed', 36 tools",
+  "cd tools/hwp-mcp && node scripts/01_engine_and_tools.mjs syspath    # curated 51 / full 220",
+  "cd tools/hwp-mcp && node scripts/03_run_docs.mjs A B C D1 D2 E       # main run, logs/run_<doc>.json (B.hwp/D1.hwp are then replaced by the next two)",
+  "cd tools/hwp-mcp && node scripts/run_calls.mjs scripts/calls_D1_merge.json full   # D1 merge fix + B HWPX conversion",
+  "cd tools/hwp-mcp && node scripts/run_calls.mjs scripts/calls_B_alt.json full      # B nested fill on HWPX + convert back to HWP5",
+  "node scripts/02_probe.mjs full hwp_set_cell '{\"path\":\"<abs>/B_blank.hwp\",\"table\":0,\"row\":0,\"col\":2,\"text\":\"x\",\"dryRun\":true}'   # nested not addressable",
+  "node scripts/02_probe.mjs full hwp_set_cell '{\"path\":\"<abs>/A_form.hwp\",\"table\":1,\"row\":5,\"col\":1,\"text\":\"a\\nb\",\"dryRun\":true}'   # newline rejected"
+ ]
+}

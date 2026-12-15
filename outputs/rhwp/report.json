@@ -1,0 +1,250 @@
+{
+ "tool": "edwardkim/rhwp",
+ "version": "rhwp v0.9.2, official windows-x86_64 release binary (rhwp --version = 'rhwp v0.9.2'; no source commit hash embedded, only rustc 01f6ddf7588f; zip sha256 d0b2a4676e4380d54926373019d74f29e809a72646f6aca2d29829765569779f matches SHA256SUMS.txt; rhwp.exe sha256 be12c579cac2c406cdad45c9d3179920ae6e83e962ca134fdd16a5e7466fe8ed)",
+ "interface": "cli (primary, outputs A/B/C/D1/D2/E) + mcp (rhwp mcp-serve over stdio JSON-RPC, document A repeated -> A_mcp.hwp)",
+ "install": {
+  "how": "none: prebuilt release zip already downloaded and checksum-verified by the lead, extracted at tools/rhwp-cli/rhwp/; run as tools/rhwp-cli/rhwp/rhwp.exe. Scripts in tools/rhwp/scripts/, scratch files in tools/rhwp/work/.",
+  "seconds": 0,
+  "problems": ""
+ },
+ "network_findings": "Single static Rust binary, no install/postinstall scripts. Byte scan of rhwp.exe (tools/rhwp/scripts/net_scan.py, net_ctx.py): the HTTP client crate ureq 3.5.2 + rustls is linked in, plus ~220 distinct URLs, mostly jsdelivr CDN webfont files (projectnoonnu, fontsource, KoPub, gov-symbol) and XML namespaces; WinSock imports (WS2_32 getaddrinfo, WSASocketW). The built-in help explains the use: 'Native SVG/PNG/PDF output prefers installed fonts; missing fonts are supplied from webfonts registered in a ledger; RHWP_WEBFONT_CACHE = cache path, RHWP_WEBFONT_OFFLINE=1 = use verified cache only'. So the network path is font download for rendering, and it does not upload document content. No telemetry/analytics/update-check strings ('Analytics' hits are inside the embedded brotli dictionary). 'AppData\\' hits are the Windows font folders (C:\\Windows\\Fonts, AppData\\Local\\Microsoft\\Windows\\Fonts). No credential-path or home-folder scanning strings, no obfuscation seen. All runs used RHWP_WEBFONT_OFFLINE=1 and never called export-svg/png/pdf. No token/key env vars were passed.",
+ "docs": {
+  "A": {
+   "status": "done",
+   "output": "outputs/rhwp/A.hwp",
+   "seconds": 2.09,
+   "ops_total": 6,
+   "ops_done": 6,
+   "ops_failed": [],
+   "optional": {
+    "insert_image": {
+     "status": "failed (partial capability)",
+     "output": "outputs/rhwp/A_image_float.hwp",
+     "seconds": 0.05,
+     "why": "edit insert-image (meant for seals/signatures) only creates a floating picture at page coordinates in HWPUNIT, anchored to the body paragraph that holds the table (ctrl 1). It cannot insert a picture inline at the end of a cell. For a capability check it was placed by hand-picked coordinates (page 1, x=26000, y=72000, width 14000) into a separate file so that A.hwp stays a clean form fill."
+    }
+   },
+   "notes": "Address = export-tables grid (same as the bench dumps), e.g. --table 1 --row 5 --col 1. set-cell rejects newlines ('오류: --text 에 줄바꿈·탭은 넣을 수 없습니다 (한 줄 값 기록).', exit 2). So the 17-paragraph '사용결과' cell took 1 set-cell + 1 merge-paragraph-in-cell + 16 split-paragraph-in-cell + 14 insert-text-in-cell (empty lines = split only). Pitfall: set-cell writes paragraph 0 and only EMPTIES the cell's other paragraphs. The guide cell kept an empty 2nd paragraph, and export-tables hides trailing empty paragraphs (only `rhwp dump` shows paras=N), so I merged leftovers with merge-paragraph-in-cell --cell-para 1 until it reported '범위를 벗어났습니다'. After that, `dump` shows paras=17 and ps_id 15 is kept on all new paragraphs. set-cell default (no --keep-style) normalizes text to black/non-italic per its docs. I did not check character shapes further. Full-document cell diff: only the 6 target cells changed. rhwp counts 3 pages, the same as Hancom's count for A_answer. In rhwp's own render tree the tall '사용결과' row is not split and runs past the bottom of page 2 (y 1219 px > 1122 px page). That is a rhwp layout observation; Hancom rendering is checked by the lead. 49 rhwp calls in total, including 7 merge attempts and 6 readbacks."
+  },
+  "B": {
+   "status": "done",
+   "output": "outputs/rhwp/B.hwp",
+   "seconds": 1.8,
+   "ops_total": 18,
+   "ops_done": 18,
+   "ops_failed": [],
+   "notes": "Nested address works directly on the CLI: --table 0/0,0/0 --row R --col C (table 0, cell (0,0), inner table 0). replace_in_cell: rhwp has no cell-scoped replace. I ran `search`, mapped each hit's cellPath (body paragraph + table ctrl + LINEAR cell index per level) back to the target (row,col) through the export-tables cell order, then ran `edit replace-text --occurrence k` (here k=0, unique in the doc). Only the first line of cell (4,7) changed; the other 3 lines were kept. Full cell diff: exactly the 17 value cells + (4,7) changed; the '증 명 서 발급기관' block (rows 9-12) is untouched. merge-paragraph-in-cell leftover checks all returned out-of-range, so no cells had hidden paragraphs."
+  },
+  "C": {
+   "status": "done",
+   "output": "outputs/rhwp/C.hwpx",
+   "seconds": 28.34,
+   "ops_total": 22,
+   "ops_done": 22,
+   "ops_failed": [],
+   "notes": "HWPX in, HWPX out (format kept; 1,224,963 vs 1,327,957 bytes; rhwp reads it back as hwpx, 103 pages). Nested addresses 102/0,0/0 and 104/2,0/0 worked. Occurrence mapping via search: '전화:' 1 hit; '년        월' 3 hits, used k=1; '□ 업체명:' 5 hits, used k=3; '□ 동의' 8 hits, used k=0; '총 OO 명' 1; '제   호' 1. Full diff over all 114 tables / 2958 cells: exactly the 22 intended changes (tabs before 'FAX:' kept). set-cell --json reports 'overflow' (estimated text width > cell width, e.g. 주소 → 2 lines, 사 업 명 → 3 lines) but still fills. Slow on a 103-page HWPX: every edit re-parses and re-writes the whole file (set-cell ~0.67 s, replace-text ~0.8 s, export-tables/search ~0.44 s). About 7.3 s of the 22.8 s edit time was the 16 leftover-paragraph merge attempts, which all reported out-of-range."
+  },
+  "D1": {
+   "status": "done",
+   "output": "outputs/rhwp/D1.hwp",
+   "seconds": 1.54,
+   "ops_total": 10,
+   "ops_done": 10,
+   "ops_failed": [],
+   "notes": "insert_row needed 2 rhwp commands. `edit insert-row --table 0 --row 6 --below` added row 7 but did NOT extend the left vertical merge ('신기술 기반 솔루션 도입' (1,0) stayed rowSpan 6, and the new row got its own col-0 cell). I then ran `edit merge-cells --table 0 --row 1 --col 0 --end-row 7 --end-col 0`, which gave rowSpan 7, 1 paragraph and a cell height grown 29485 -> 34613. Side test: inserting ABOVE row 6 (inside the span) does extend rowSpan, but leaves the merged cell height at 29485. Table is now 9x8; '계' moved to row 8 with 'N건'/'〔비공개 값〕' intact; new row 7 col 1 = '7'. '사업기간' (2,4) has 3 paragraphs (set-cell + 2 split + 2 insert). Overflow warnings for (2,2), (2,3), (2,6) (wrapped lines), fill not blocked. rhwp page count 1."
+  },
+  "D2": {
+   "status": "done",
+   "output": "outputs/rhwp/D2.hwp",
+   "seconds": 0.3,
+   "ops_total": 2,
+   "ops_done": 2,
+   "ops_failed": [],
+   "notes": "replace_in_cell '⧠ 앱·웹 개발 및 고도화' -> '☑ …': search found 1 hit, mapped to cell (1,3), replace-text --occurrence 0. The other lines and the existing ☑ were kept. replace_all: replacedCount 3 = expect_count 3 (cells (10,2), (20,2), (33,2)). Full cell diff: only those 4 cells changed. rhwp page count 2."
+  },
+  "E": {
+   "status": "done",
+   "output": "outputs/rhwp/E.hwp",
+   "seconds": 0.43,
+   "ops_total": 2,
+   "ops_done": 2,
+   "ops_failed": [],
+   "read_all_text": {
+    "command": "rhwp export-text inputs/E_plan.hwp --json",
+    "seconds": 0.26,
+    "chars": 9335,
+    "chars_no_whitespace": 6812,
+    "pages_reported": 11
+   },
+   "notes": "read_all_text: one export-text call, 0.26 s for 9.9 MB. It printed a stderr warning 'LAYOUT_OVERFLOW: page=1, sec=0, col=0, para=7, type=Table, ... overflow=10.1px' (exit 0). rhwp paginates the input as 11 pages; Hancom counts 10 (page index 8 holds only a 106-char tail). replace_all: replacedCount 1 = expect 1. The edited paragraph (0.12) grew from 2 to 4 stored lines, and the following paragraphs' stored vpos moved by +3120 (consistent). rhwp then counts 12 pages: page 3's last ~111 chars spill onto a new page in rhwp's layout. No other table cells changed (26 tables / 286 cells identical)."
+  }
+ },
+ "mcp": {
+  "how": "tools/rhwp/scripts/mcp_client.py + bench_mcp.py: spawn `rhwp mcp-serve`, newline-delimited JSON-RPC (initialize, notifications/initialized, tools/list, tools/call). Not added to any Claude config.",
+  "server": "serverInfo rhwp 0.9.2, protocolVersion 2025-06-18; tools/list = 184 tools in 0.009 s",
+  "output": "outputs/rhwp/A_mcp.hwp",
+  "A_status": "done 6/6. A_mcp.hwp vs CLI A.hwp: hwp_ir_diff diffCount 0 (identical IR, both 3 pages); cell readback identical.",
+  "seconds_A": 1.36,
+  "calls_A": 41,
+  "flow": "Session tools: hwp_open -> 6x hwp_doc_set_cell (in-memory, ~6 ms each) -> hwp_doc_save (verify: identical) -> hwp_close. The multi-paragraph cell then went through stateless tools chained by file (hwp_merge_paragraph_in_cell x2, hwp_split_paragraph_in_cell x16, hwp_insert_text_in_cell x14, ~40 ms each). Their descriptions say stateless tools run a child CLI.",
+  "differences_vs_cli": [
+   "Session (hwp_doc_*) editing covers only set_cell / replace_text / fill_fields. There is no session split/insert/merge-in-cell, insert-row or insert-image, so multi-paragraph cells and rows go through stateless path->output tools, one file per step, like the CLI.",
+   "hwp_doc_set_cell also rejects newlines, and its error text leaks the CLI flag name: '오류: --text 에 줄바꿈·탭은 넣을 수 없습니다 (한 줄 값 기록).'",
+   "hwp_replace_text has no `occurrence` parameter, and the server silently ignores unknown arguments: a call with occurrence:0 ran as replace-ALL (dry-run replacedCount 3 on B). Cell-scoped replaces (B, C, D2) are therefore unsafe through MCP replace. hwp_doc_replace_text also has no occurrence parameter.",
+   "hwp_set_cell's schema declares table as integer ('본문 최상위 표 번호'), but the nested string '0/0,0/0' is passed through and accepted (dry-run OK). It works but is undocumented, and a strict client validating the schema would block it. hwp_doc_set_cell and hwp_run_plan set_cell need an integer table (run_plan nested -> invalid 'table·row·col (정수)과 text (문자열)가 필요합니다').",
+   "Errors come back as isError with the CLI's plain Korean stderr text, not a structured envelope. Successful calls return the same JSON envelope as CLI --json.",
+   "MCP session calls are much cheaper (~6 ms vs ~45-60 ms per CLI process on small files) but help only for the set_cell/replace subset."
+  ]
+ },
+ "regressions": {
+  "inputs": "copy of inputs/E_plan.hwp (tools/rhwp/work/E_reg_in.hwp); script tools/rhwp/scripts/bench_regress.py; inspected with `rhwp dump` LINE_SEG (ts/vpos) and ParaShape",
+  "split_paragraph": {
+   "output": "outputs/rhwp/regress_split.hwp",
+   "command": "rhwp edit split-paragraph E_reg_in.hwp --section 0 --para 14 --offset 70 (paragraph 0.14: hanging-indent bullet, 3 stored lines ts 0/47/91)",
+   "observed": "The October issue is not reproduced: the preceding paragraphs 0.12 and 0.13 keep identical LINE_SEGs, and the first half (0.14) keeps its original breaks ts 0/47 and vpos 13565/15125. The new second half (0.15) keeps ps_id 53 (indent -2000) at vpos 16685. New observation: the line count is unchanged (3 = 2+1), yet every following paragraph's stored vpos moves by +3120 HWPUNIT (2 lines), e.g. 0.16 now 21365 where 18245 was expected. rhwp's own pagination goes from 11 to 12 pages (page 3: 898 chars -> 792 + a new 111-char page). A no-op replace-text save keeps all vpos and 11 pages, so the shift comes from split-paragraph."
+  },
+  "insert_paragraph": {
+   "output": "outputs/rhwp/regress_insertpara.hwp",
+   "command": "rhwp edit insert-paragraph E_reg_in.hwp --section 0 --para 15, then rhwp edit insert-text --section 0 --para 15 --offset 0 --text '• 시험 문단: …' (84 chars)",
+   "observed": "The hanging indent is kept. The new paragraph inherits ps_id 53 (left 0, indent -2000) from 0.14, and after the text insert it wraps to 2 stored lines (ts 0/48). 0.14 is unchanged, and the old 0.15 (now 0.16) keeps ps_id 49. Following paragraphs move by +3120 (= the 2 added lines, consistent). rhwp page count 11 -> 12 (page 3 spill)."
+  },
+  "page_counts": {
+   "method": "rhwp info --json, explain --json, dump-pages --json --compat 2022 and --compat 2024 on the original inputs",
+   "A_form": {
+    "hancom": 1,
+    "rhwp": 1
+   },
+   "B_blank": {
+    "hancom": 1,
+    "rhwp": 1
+   },
+   "C_rfp": {
+    "hancom": 103,
+    "rhwp": 103
+   },
+   "D1_summary": {
+    "hancom": 1,
+    "rhwp": 1
+   },
+   "D2_career": {
+    "hancom": 2,
+    "rhwp": 2
+   },
+   "E_plan": {
+    "hancom": 10,
+    "rhwp": 11
+   },
+   "observed": "info, explain and dump-pages (both compat 2022 and 2024) agree with each other everywhere. They match Hancom for A, B, C, D1 and D2. E_plan still differs: 11 vs 10. rhwp's page index 8 holds only a 106-char tail (one section-heading block), and export-text warns LAYOUT_OVERFLOW on page index 1 (table para 7, 10.1 px). Outputs as counted by rhwp: A 3 (Hancom A_answer 3), B 1, C 103, D1 1, D2 2, E 12."
+  }
+ },
+ "ergonomics": "Good for agents overall. (+) Cell addressing equals the bench coordinate system (export-tables grid, merge-expanded, 0-based), with nested tables as one string '--table 102/0,0/0'. A merged-away cell is refused with its anchor. Every command has --json with a stable envelope (schemaVersion, changedPages, overflow width warnings, untrustedContent/untrustedFields markers), plus --dry-run and --verify. `capabilities --search X` and `<cmd> --help` are precise, and `ir-diff` and `search` make self-checks easy. (-) Errors are plain Korean text on stderr with exit 2, even with --json (no JSON error envelope), though the messages are specific (e.g. '--cell-para 가 범위를 벗어났습니다 (셀 문단 1~0): 1'). One process per edit, each re-parsing and re-writing the whole file into a new -o path: 49 calls for A, and on the 103-page HWPX each call costs 0.44-0.8 s. There is no cell-scoped find/replace: you must map `search` hits (cellPath with LINEAR cell indices + body paragraph/control) to row/col and then pass replace-text --occurrence k. set-cell is single-line only and silently leaves the cell's other paragraphs as empty paragraphs that export-tables does not show. insert-row --below at the bottom edge of a vertical merge does not extend the merge. insert-image is floating only. `run` (declarative atomic plan) has only 8 actions with integer table numbers (no nested, no paragraph split, no rows), so it could not replace the chains. The command surface is very large (~100 top-level commands incl. many internal probes, 90+ edit subcommands, 184 MCP tools), so discovery relies on capabilities --search.",
+ "repro": [
+  "export RHWP_WEBFONT_OFFLINE=1; R=tools/rhwp-cli/rhwp/rhwp.exe",
+  "python -I tools/rhwp/scripts/bench_cli.py            # all CLI docs -> outputs/rhwp/*, log tools/rhwp/work/cli_log.jsonl",
+  "python -I tools/rhwp/scripts/bench_mcp.py            # A via mcp-serve -> outputs/rhwp/A_mcp.hwp",
+  "python -I tools/rhwp/scripts/bench_regress.py        # regress_split.hwp, regress_insertpara.hwp, page counts",
+  "$R edit set-cell inputs/A_form.hwp --table 1 --row 5 --col 1 --text $'a\\nb' --json   # exit 2: 줄바꿈·탭 불가",
+  "$R edit set-cell inputs/A_form.hwp --table 1 --row 5 --col 1 --text x -o t.hwp && $R dump t.hwp | grep '셀\\[15\\]'   # paras=2: leftover empty paragraph",
+  "$R edit set-cell inputs/B_blank.hwp --table 0/0,0/0 --row 0 --col 2 --text '〔비공개 값〕' -o b.hwp --json   # nested address",
+  "$R search inputs/C_rfp.hwpx '□ 업체명:' --json   # 5 hits; cellPath -> table 102 is occurrence 3; then: $R edit replace-text inputs/C_rfp.hwpx --find '□ 업체명:' --replace '〔비공개 값〕' --occurrence 3 -o c.hwpx",
+  "$R edit insert-row inputs/D1_summary.hwp --table 0 --row 6 --below -o d.hwp && $R export-tables d.hwp --json   # (1,0) rowSpan stays 6; fix: $R edit merge-cells d.hwp --table 0 --row 1 --col 0 --end-row 7 --end-col 0 -o d2.hwp",
+  "$R edit split-paragraph inputs/E_plan.hwp --section 0 --para 14 --offset 70 -o s.hwp && $R info s.hwp   # 12 pages; following vpos +3120"
+ ],
+ "followup": {
+  "script": "tools/rhwp/scripts/bench_followup.py (result log tools/rhwp/work/followup_results.json)",
+  "1_reflow_without_lineseg": {
+   "status": "not available",
+   "output": null,
+   "searched": [
+    "rhwp capabilities --search lineseg | line-seg | LINE_SEG | reflow | 재조판 | 줄나눔 | linesegs | layout-cache | strip  -> all '... 에 매치하는 명령이 없습니다' (--search only matches command names)",
+    "every `rhwp <cmd> --help` and `rhwp edit <sub> --help` (190 help pages, tools/rhwp/work/all_help.txt) grepped for line_seg/lineseg/reflow/재조판/dirty/cache/relayout: the only hits are hwpx-roundtrip --lineseg-report (a diff report) and --respect-vpos-reset (render/pagination option)",
+    "union of all flags in all help texts: no flag to drop, invalidate or mark LINE_SEG dirty; edit commands have no --font-path/--font-environment (those exist only on render/export commands), so edit line breaking cannot even be pointed at the installed Hancom fonts",
+    "MCP tools/list (184 tools), plan schema (run) and capabilities JSON: no reflow/lineseg option",
+    "binary strings: no such flag or documented env var (RHWP_* vars are debug/diagnostic switches only)"
+   ],
+   "notes": "Every edit re-lays-out the touched paragraph with rhwp's own width estimates and stores the result as LINE_SEG (rhwp also writes a private /RhwpLineSegTags stream). With no option to drop it, rhwp cannot make Hangul re-flow on open. A_reflow.hwp was not produced."
+  },
+  "2_table_treat_as_char_off": {
+   "status": "done",
+   "output": "outputs/rhwp/A_plus.hwp",
+   "command": "rhwp edit set-table-props outputs/rhwp/A.hwp --table 1 --props '{\"treatAsChar\":false,\"horzAlign\":\"Center\"}' -o Aplus_01.hwp --json",
+   "result": {
+    "before": [
+     "[0] 표: 6행×4열, 셀=16, 쪽나눔=RowBreak (attr=0x04000006), padding=(510,510,141,141), cs=0",
+     "[0]   [common] treat_as_char=true, wrap=자리차지, vert=문단(0=0.0mm), horz=문단(0=0.0mm) / [0]   [common] size=44704×82775(157.7×292.0mm), valign=Top, halign=Left"
+    ],
+    "after": [
+     "[0] 표: 6행×4열, 셀=16, 쪽나눔=RowBreak (attr=0x04000006), padding=(510,510,141,141), cs=0",
+     "[0]   [common] treat_as_char=false, wrap=자리차지, vert=문단(0=0.0mm), horz=문단(0=0.0mm) / [0]   [common] size=44704×82775(157.7×292.0mm), valign=Top, halign=Center"
+    ]
+   },
+   "notes": "treatAsChar:false switched treat_as_char true -> false. Page-break attr unchanged: attr=0x04000006, low bits 2, which rhwp labels 'RowBreak' / info '나눔(행 단위)'. Setting {\"pageBreak\":1} yields 'CellBreak' (attr 0x04000005). I kept the original value as asked; please confirm in Hangul which UI option value 2 is. Extra key horzAlign:Center: with tac off, rhwp's own layout moved the table from x=98.8 px (centred by the as-char paragraph, align Center) to x=77.5 px (left of paragraph). Adding horzAlign Center (horzRelTo stays Para) restores x=98.8 in rhwp's layout. Without it the command is just '{\"treatAsChar\":false}'. In rhwp's own layout table 1 now starts on page 1 (y 218.5) and continues on page 2; rhwp page count 3 -> 2. CAUTION: set-table-props silently ignores unknown keys and values (treat_as_char, tac, textWrap, pageBreak:\"cell\" all exit 0 with no change), so always verify with `rhwp dump --section 0 --para 2`. The help text does not list the accepted keys (its example is the cell-props one). Keys found: treatAsChar, horzAlign, horzRelTo (same names as set-picture), plus cellSpacing, padding*/outer*, pageBreak, repeatHeader."
+  },
+  "3_cell_paragraph_alignment": {
+   "status": "done",
+   "output": "outputs/rhwp/A_plus.hwp",
+   "commands": [
+    "rhwp edit apply-para-format-in-cell Aplus_01.hwp --table 1 --row 2 --col 1 --props '{\"alignment\":\"justify\"}' -o Aplus_02.hwp --json",
+    "rhwp edit apply-para-format-in-cell Aplus_02.hwp --table 1 --row 3 --col 1 --props '{\"alignment\":\"justify\"}' -o outputs/rhwp/A_plus.hwp --json"
+   ],
+   "result": {
+    "r2c1": {
+     "before": [
+      12,
+      "CENTER"
+     ],
+     "after": [
+      16,
+      "JUSTIFY"
+     ]
+    },
+    "r3c1": {
+     "before": [
+      12,
+      "CENTER"
+     ],
+     "after": [
+      17,
+      "JUSTIFY"
+     ]
+    },
+    "r1c1 (untouched, same ps as before)": [
+     12,
+     12
+    ]
+   },
+   "notes": "One command per cell paragraph (--cell-para N, default 0; both cells have 1 paragraph). Paragraph shape 12 (CENTER, shared by other cells) is untouched. rhwp creates a new shape per call (16 and 17, both JUSTIFY, not deduplicated). Verified via rhwp export-hwpx header.xml paraPr align (read-only). All other cells keep their shape ids, and the cell texts are identical to A.hwp. CAUTION: invalid alignment values are not rejected: {\"alignment\":\"bogus\"} also exits 0 and yields JUSTIFY. A props object with no known key is rejected ('--props 에서 적용할 문단 서식 키를 찾지 못했습니다')."
+  },
+  "edit_seconds": 0.089,
+  "rhwp_page_count_A_plus": 2,
+  "4_hwpx_bold": {
+   "command_used_in_C_hwpx": "rhwp edit set-cell <cur>.hwpx --table 100 --row R --col C --text \"<value>\" -o <next>.hwpx --json  (no --keep-style; same for r0c1, r0c3, r1c1, r2c1)",
+   "cause": "set-cell without --keep-style normalizes the written run to a black, non-italic char shape. In C.hwpx the four runs went from charPr 180 (13pt bold, black, the empty cell run in C_rfp.hwpx) to charPr 154 (13pt, not bold, black). The run-level diff of C_rfp.hwpx vs C.hwpx shows these four runs as the only text-changed runs whose char shape changed; replace-text (r3c1 \"전화:\", r4c1) keeps charPr 180.",
+   "option_exists": true,
+   "options": {
+    "cli": "rhwp edit set-cell ... --keep-style  (help: \"셀 안내문 스타일 상속(기본: 검정 글씨로 기록)\"); JSON envelope reports \"keepStyle\": true",
+    "mcp_session": "hwp_doc_set_cell {keepStyle: true}  (in schema; envelope reports keepStyle true)",
+    "mcp_plan": "plan step set_cell {keepStyle: true}  (plan-schema.json)",
+    "mcp_stateless": "hwp_set_cell has no keepStyle in its schema and silently ignores keepStyle/keep_style (envelope keepStyle false, no error)"
+   },
+   "redo": {
+    "script": "tools/rhwp/scripts/bench_c_keepstyle.py (reuses bench_cli.py; adds --keep-style only to the four table-100 set_cell ops; the other 18 ops unchanged)",
+    "command_example": "rhwp edit set-cell <cur>.hwpx --table 100 --row 0 --col 1 --text \"〔비공개 값〕\" --keep-style -o <next>.hwpx --json",
+    "output": "outputs/rhwp/C_keepstyle.hwpx",
+    "ops_done": 22,
+    "ops_total": 22,
+    "seconds": 13.099,
+    "edit_seconds": 10.516,
+    "calls": 72,
+    "timing_note": "same 72 calls as the original C run (28.344 s); the difference is machine load from concurrent runs, not the option"
+   },
+   "verification": {
+    "char_shape": "read-only zip read of Contents/header.xml + section XML (tools/rhwp/scripts/hwpx_after.py, hwpx_charpr_diff.py): the four filled runs now use charPr 180 (13pt bold, #000000, not italic), same as the empty cell run in C_rfp.hwpx and the label cells; no text-changed run in C_keepstyle.hwpx has a different char shape from the input run it replaced",
+    "text": "diff_tables.py C.hwpx vs C_keepstyle.hwpx: 114 tables / 2958 cells, no text differences (all 22 operations identical in text)",
+    "pages_rhwp": 103,
+    "not_checked": "not opened in Hangul (not allowed in this run)"
+   },
+   "side_note": "rhwp rewrites empty self-closing runs (<hp:run charPrIDRef=\"119\"/>) as <hp:run charPrIDRef=\"119\"><hp:t></hp:t></hp:run>; same charPr, no visible change, present in both C.hwpx and C_keepstyle.hwpx"
+  }
+ }
+}

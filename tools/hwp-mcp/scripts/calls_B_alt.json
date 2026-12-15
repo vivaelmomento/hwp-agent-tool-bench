@@ -1,0 +1,718 @@
+[
+ {
+  "id": "B-alt-fill_template",
+  "tool": "hwp_run_plan",
+  "args": {
+   "plan": {
+    "planVersion": "1.0",
+    "input": "$W/B_alt/B_blank.hwpx",
+    "output": "$W/B_alt/B_filled.hwpx",
+    "steps": [
+     {
+      "action": "fill_template",
+      "request": {
+       "scope": {
+        "sectionIndex": 0,
+        "start": 1,
+        "end": 2
+       },
+       "bindings": [
+        {
+         "key": "k0",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 2
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k1",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 4
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k2",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 6
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k3",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 8
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k4",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 10
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k5",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 12
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k6",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 14
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k7",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 16
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k8",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 19
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k9",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 23
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k10",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 32
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k11",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 33
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k12",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 34
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k13",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 35
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k14",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 36
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k15",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 37
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        },
+        {
+         "key": "k16",
+         "target": {
+          "kind": "textRange",
+          "start": 0,
+          "end": 0,
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 1
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 38
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ]
+         }
+        }
+       ],
+       "record": {
+        "k0": "〔비공개 값〕",
+        "k1": "〔이름〕",
+        "k2": "〔비공개 값〕",
+        "k3": "〔비공개 값〕",
+        "k4": "〔비공개 값〕",
+        "k5": "〔비공개 값〕",
+        "k6": "입찰 및 제안서 심사 제출용",
+        "k7": "〔비공개 값〕",
+        "k8": "〔비공개 값〕",
+        "k9": "〔비공개 값〕",
+        "k10": "〔비공개 값〕",
+        "k11": "〔비공개 값〕",
+        "k12": "〔비공개 값〕",
+        "k13": "〔비공개 값〕",
+        "k14": "〔비공개 값〕",
+        "k15": "〔비공개 값〕",
+        "k16": "〔비공개 값〕"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "B-alt-replace",
+  "tool": "hwp_replace_text",
+  "args": {
+   "path": "$W/B_alt/B_filled.hwpx",
+   "find": "소프트웨어개발 (    )",
+   "replace": "소프트웨어개발 ( O )",
+   "output": "$W/B_alt/B.hwpx"
+  }
+ },
+ {
+  "id": "B-alt-to-hwp5",
+  "tool": "hwp_convert_hwp5",
+  "args": {
+   "path": "$W/B_alt/B.hwpx",
+   "output": "$W/B_alt/B_roundtrip.hwp"
+  }
+ },
+ {
+  "id": "verify-B-alt",
+  "tool": "hwp_export_tables",
+  "args": {
+   "path": "$W/B_alt/B_roundtrip.hwp"
+  },
+  "full": true
+ }
+]

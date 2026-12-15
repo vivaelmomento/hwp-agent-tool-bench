@@ -1,0 +1,13 @@
+# Documents and renders stay private.
+inputs/
+renders/
+*.hwp
+*.hwpx
+*.pdf
+*.png
+!tasks/sample_photo.png
+__pycache__/
+node_modules/
+.venv/
+work/
+*.log

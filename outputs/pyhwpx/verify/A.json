@@ -1,0 +1,55 @@
+{
+ "tool": "pyhwpx",
+ "doc": "A",
+ "file": "outputs/pyhwpx/A.hwp",
+ "exists": true,
+ "bytes": 19456,
+ "hangul": {
+  "opened": true,
+  "open_s": 0.08,
+  "dialogs": [],
+  "error": null,
+  "pages": 3,
+  "text_chars": 1200,
+  "render_s": 0.59
+ },
+ "pages_base": 1,
+ "pixels": {
+  "pages_base": 1,
+  "pages_out": 3,
+  "changed": [
+   {
+    "page": 1,
+    "ratio": 0.1053,
+    "bbox": [
+     112,
+     251,
+     820,
+     965
+    ]
+   }
+  ],
+  "max_ratio": 0.1053,
+  "changed_pages": [
+   1
+  ]
+ },
+ "tables_base": 3,
+ "tables_out": 3,
+ "ops": {
+  "ops_total": 6,
+  "ops_ok": 6,
+  "ops_exact": 6,
+  "failed": [],
+  "whitespace_only": [],
+  "unexpected_changes": 0,
+  "unexpected_examples": [],
+  "pics_base": 0,
+  "pics_out": 0
+ },
+ "format": {
+  "cells_same_format": 6,
+  "cells_format_changed": 0,
+  "examples": []
+ }
+}

@@ -1,0 +1,168 @@
+[
+ {
+  "id": "C-ft-abs",
+  "tool": "hwp_run_plan",
+  "args": {
+   "plan": {
+    "planVersion": "1.0",
+    "input": "$W/C_rfp.hwpx",
+    "output": "$W/C_try.hwpx",
+    "dryRun": true,
+    "steps": [
+     {
+      "action": "fill_template",
+      "request": {
+       "scope": {
+        "sectionIndex": 0,
+        "start": 490,
+        "end": 491
+       },
+       "bindings": [
+        {
+         "key": "k",
+         "target": {
+          "kind": "textRange",
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 490
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 2
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 6
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ],
+          "start": 0,
+          "end": 0
+         }
+        }
+       ],
+       "record": {
+        "k": "1"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "C-ft-rel",
+  "tool": "hwp_run_plan",
+  "args": {
+   "plan": {
+    "planVersion": "1.0",
+    "input": "$W/C_rfp.hwpx",
+    "output": "$W/C_try.hwpx",
+    "dryRun": true,
+    "steps": [
+     {
+      "action": "fill_template",
+      "request": {
+       "scope": {
+        "sectionIndex": 0,
+        "start": 490,
+        "end": 491
+       },
+       "bindings": [
+        {
+         "key": "k",
+         "target": {
+          "kind": "textRange",
+          "path": [
+           {
+            "kind": "paragraph",
+            "index": 0
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 0
+           },
+           {
+            "kind": "paragraph",
+            "index": 2
+           },
+           {
+            "kind": "control",
+            "index": 0
+           },
+           {
+            "kind": "cell",
+            "index": 6
+           },
+           {
+            "kind": "paragraph",
+            "index": 0
+           }
+          ],
+          "start": 0,
+          "end": 0
+         }
+        }
+       ],
+       "record": {
+        "k": "1"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "C-search 전화:",
+  "tool": "hwp_search",
+  "args": {
+   "path": "$W/C_rfp.hwpx",
+   "query": "전화:"
+  }
+ },
+ {
+  "id": "C-search 년        월",
+  "tool": "hwp_search",
+  "args": {
+   "path": "$W/C_rfp.hwpx",
+   "query": "년        월"
+  }
+ },
+ {
+  "id": "C-search 총 OO 명",
+  "tool": "hwp_search",
+  "args": {
+   "path": "$W/C_rfp.hwpx",
+   "query": "총 OO 명"
+  }
+ },
+ {
+  "id": "C-search 제   호",
+  "tool": "hwp_search",
+  "args": {
+   "path": "$W/C_rfp.hwpx",
+   "query": "제   호"
+  }
+ }
+]

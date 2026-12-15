@@ -1,0 +1,31 @@
+[
+ {
+  "id": "info-B-input",
+  "tool": "hwp_info",
+  "args": {
+   "path": "$I/B_blank.hwp"
+  }
+ },
+ {
+  "id": "info-B-direct",
+  "tool": "hwp_info",
+  "args": {
+   "path": "$W/B_direct_partial.hwp"
+  }
+ },
+ {
+  "id": "info-B-roundtrip",
+  "tool": "hwp_info",
+  "args": {
+   "path": "$O/B.hwp"
+  }
+ },
+ {
+  "id": "irdiff-B",
+  "tool": "hwp_ir_diff",
+  "args": {
+   "a": "$W/B_direct_partial.hwp",
+   "b": "$O/B.hwp"
+  }
+ }
+]

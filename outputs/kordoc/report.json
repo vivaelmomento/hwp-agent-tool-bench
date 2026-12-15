@@ -1,0 +1,170 @@
+{
+ "tool": "kordoc (chrisryugj/kordoc)",
+ "version": "4.25.86 (npm, gitHead fb9ca43d851c1662b4ac5c0fb9fa2cfccc675a38)",
+ "interface": "cli (primary outputs) + mcp (same pipeline re-run, outputs/kordoc/mcp/)",
+ "install": {
+  "how": "cd tools/kordoc && npm install --ignore-scripts kordoc@4.25.86",
+  "seconds": 17.7,
+  "problems": "None for reading/patching. Optional peer @rhwp/core (rhwp WASM) is not installed: `kordoc fill -o x.hwp` stops with '오류: HWP 저장에는 @rhwp/core 가 필요합니다'. Not installed on purpose (it is the rhwp engine benchmarked separately). onnxruntime-node postinstall (native binary download) skipped by --ignore-scripts; OCR not needed here."
+ },
+ "network_findings": "kordoc itself has no preinstall/install/postinstall script. Among its 144 deps only onnxruntime-node@1.31.1 has postinstall (node ./script/install, downloads native binaries) - skipped by --ignore-scripts. Grep of dist/*.js: (1) fetch() of OCR / formula ONNX models from the HuggingFace CDN (chunk-GNIQGOZ4, UA 'kordoc-formula-ocr/1.0'), cached under ~/.cache/kordoc/models - only with --ocr-mode on/force, --formula-ocr, check-*-models; (2) `kordoc watch --webhook URL` POSTs conversion results (document content) to a user URL (watch-G5SBM6K7, node:https) - not used; (3) `kordoc serve` HTTP server (node:http createServer) - not used; (4) hayro-pdf.wasm fetch only in browsers (Node reads the local file). Other URLs are XML namespaces. No telemetry, no update check, no obfuscation (readable esbuild output + source maps). Kill switch KORDOC_OFFLINE=1 (assertNetworkAllowed) was set for every run. IMPORTANT: on Windows kordoc can drive Hangul via COM (PowerShell New-Object -ComObject HWPFrame.HwpObject): DRM-text fallback in the parser (chunk-IXQ45P43) and to-hwpx/convert_to_hwpx engine 'hancom'/'auto' (hancom-L3XCL2QI). Default engine is 'kordoc'; KORDOC_NO_HANCOM=1 was also set for every CLI and MCP run, so Hwp.exe was never launched. `kordoc setup` writes MCP entries into Claude Desktop/Cursor/Gemini/Zed config files and runs `codex mcp add` - not run. No credential reads found; homedir() is used only for the model cache and the setup wizard.",
+ "method": "kordoc's documented round-trip edit API: `kordoc <src> --keep-layout-tables [--keep-empty-cols]` (Markdown to stdout) -> scripts edit the target cell inside kordoc's Markdown (HTML <table> logical grid = same coordinates as inputs/dump) -> `kordoc patch <src> edited.md -o outputs/kordoc/<out> --json` (in-place writer for HWP 5.x and HWPX) -> re-read the output with kordoc and check each op. No other tool, no direct XML/binary edits. kordoc's own fallback copy (<out>.rewrite.hwpx, HWP converted to HWPX) is published as outputs/kordoc/<key>.hwpx where it exists.",
+ "docs": {
+  "A": {
+   "status": "done",
+   "output": "outputs/kordoc/A.hwp",
+   "seconds": 2.74,
+   "ops_total": 6,
+   "ops_done": 6,
+   "ops_failed": [],
+   "optional": {
+    "insert_image": "failed - kordoc has no 'insert image into a cell/paragraph' operation (patch only swaps an existing picture's file). Closest: MCP place_seal (floating image beside an anchor, 'kordoc seal' in CLI), tried on A.hwp with anchor '〔앵커 문구〕' -> outputs/kordoc/mcp/A.image_place_seal.hwpx (floating 30 mm image, not in the cell flow; output format becomes HWPX)."
+   },
+   "notes": "In-place HWP write, applied 6, skipped 0, file stays HWP 5.x. kordoc's own verification reports 1 residual block: the 사용결과 value's two empty lines (\\n\\n) and the leading space before each '○' are not present when the output is re-read. kordoc's reader cannot show whether each \\n became a new paragraph or a forced line break (for D1 kordoc says it used line breaks; for A it reported nothing) - lead should check in Hangul. Table 1/2 reached by label text; dump tables 1,2 = kordoc Markdown tables 0,1 (title 1x1 table is read as plain text). Warning on every HWP output: PrvImage preview thumbnail is left as the old first page. MCP fill_form (label->value) also filled 6/6 but writes HWPX: outputs/kordoc/mcp/A.fill_form.hwpx."
+  },
+  "B": {
+   "status": "done",
+   "output": "outputs/kordoc/B.hwp",
+   "seconds": 2.42,
+   "ops_total": 18,
+   "ops_done": 18,
+   "ops_failed": [],
+   "notes": "In-place HWP write, applied 18, skipped 0. Nested 13x9 table addressed as Markdown table 0 -> cell(0,0) -> nested table 0, logical grid identical to the dump. replace_in_cell: kordoc's Markdown collapses runs of spaces, so the cell reads '소프트웨어개발 ( )'; the find had to be the collapsed form, result reads '소프트웨어개발 ( O )' with the other three lines unchanged (original spacing of untouched lines cannot be confirmed with kordoc's reader). '증 명 서 발급기관' block re-reads identical. MCP fill_form with 17 labels filled 17/17 but output is HWPX: outputs/kordoc/mcp/B.fill_form.hwpx."
+  },
+  "C": {
+   "status": "done",
+   "output": "outputs/kordoc/C.hwpx",
+   "seconds": 4.52,
+   "ops_total": 22,
+   "ops_done": 22,
+   "ops_failed": [],
+   "notes": "In-place HWPX write, applied 22, skipped 0, kordoc validate OK. Needs --keep-empty-cols: without it kordoc drops the trailing empty value column, so the 일반현황 '대 표 자' value cell does not exist in the Markdown. Tables located by label text (dump 68/100/102/104/113 -> kordoc Markdown tables found by '개인정보 수집 동의서', '회사설립년도', '수행실적 총괄표(최근 3년)', '제안사 참여조직 및 인력현황', '입찰공고번호'); nested 102[0,0] and 104[2,0] resolved fine. Only the 총괄표 '□ 업체명:' changed (4 others untouched); only the first '□ 동의' row changed (7 left). Two finds ('년        월', '제   호') matched only in whitespace-collapsed form. ZIP is repacked (1,327,957 -> 1,260,985 bytes)."
+  },
+  "D1": {
+   "status": "partial",
+   "output": "outputs/kordoc/D1.hwp",
+   "output_alt": "outputs/kordoc/D1.hwpx",
+   "seconds": 5.13,
+   "ops_total": 10,
+   "ops_done": 8,
+   "ops_failed": [
+    {
+     "op": "insert_row (below row 6)",
+     "why": "kordoc patch on HWP: '표 행 추가/삭제는 미지원 (표 구조 변경)'. Worse: with the row in the edit, the whole table edit is skipped in place (0/10 applied), so the HWP run was split: D1.hwp has only the 8 cell edits."
+    },
+    {
+     "op": "set_cell new row 7 '연 번' = 7",
+     "why": "depends on insert_row; not possible in the in-place HWP."
+    }
+   ],
+   "notes": "D1.hwp (HWP 5.x, in place): 8/8 cell ops. kordoc reported '셀 내 추가 줄을 마지막 문단에 강제 줄바꿈으로 병합(문단 생성 대신)' for 사업기간 '〔비공개 값〕\\n~\\n〔비공개 값〕' -> line breaks instead of 3 paragraphs. D1.hwpx = kordoc's fallback copy (.rewrite.hwpx) from the run with the row insert: 10/10 ops incl. the new row inside the 7-row left merge - 출력 형식이 HWPX로 바뀜, and it is a re-written document (original used as style template, 41 KB HWP -> 15 KB HWPX), so layout fidelity must be checked. seconds = in-place run 2.68 + row-insert run 2.45."
+  },
+  "D2": {
+   "status": "partial",
+   "output": "outputs/kordoc/D2.hwp",
+   "output_alt": "outputs/kordoc/D2.hwpx",
+   "seconds": 2.77,
+   "ops_total": 2,
+   "ops_done": 1,
+   "ops_failed": [
+    {
+     "op": "replace_in_cell r1 c3 '⧠ 앱·웹 개발 및 고도화' -> '☑ …'",
+     "why": "kordoc patch on HWP: '범위 태그(형광펜/교정부호) 문단 — 미지원 (v1)' - the cell paragraph carries a range tag, edit skipped in place."
+    }
+   ],
+   "notes": "D2.hwp (in place): replace_all done, 3 replaced (expect_count 3, re-read confirms 3 new / 0 old). D2.hwpx = kordoc fallback rewrite with both ops (2/2) - 출력 형식이 HWPX로 바뀜, re-written document (57 KB -> 17 KB). Default reading splits the 57x9 table into separate tables; with --keep-layout-tables it is one 57x9 table matching the dump."
+  },
+  "E": {
+   "status": "done",
+   "output": "outputs/kordoc/E.hwp",
+   "seconds": 3.47,
+   "ops_total": 2,
+   "ops_done": 2,
+   "ops_failed": [],
+   "read_all_text": {
+    "seconds": 1.49,
+    "seconds_other_run": 0.62,
+    "chars": 12216,
+    "chars_no_whitespace": 9702,
+    "command": "kordoc E_plan.hwp --plain --no-images -o E.plain.txt"
+   },
+   "notes": "replace_all: 1 replaced (expect 1), in place, file stays HWP 5.x and same size (10,146,304 bytes), 22 images kept. The sentence spans bold runs in kordoc's Markdown, so the match was done ignoring '**' and the new sentence appended after it. HWP line-segment cache of the changed paragraph is cleared by default so Hangul re-flows it. CAUTION: the MCP run produced an extra E.rewrite.hwpx (because MCP parse_document adds a '📑 문서 구조' outline that patch saw as an added block) and that rewrite has 0 of 22 images."
+  }
+ },
+ "read": {
+  "command": "kordoc <file> -o outputs/kordoc/read/<name>.md (default options); also --plain --no-images for char counts",
+  "A": {
+   "seconds": 0.58,
+   "md_chars": 427,
+   "tables": "1 of 3 dump tables as HTML table (the 6x4 with colspan 3 correct). 1x1 title table and the borderless signature table are flattened to text by default (--keep-layout-tables keeps the signature table as a GFM table)."
+  },
+  "B": {
+   "seconds": 0.62,
+   "md_chars": 1508,
+   "tables": "Correct: outer 1x1 with the 13x9 nested table as an HTML table inside the cell; all rowspan/colspan match the dump grid. Label inner spacing is removed ('제 출 처' -> '제출처'), runs of spaces collapsed ('(    )' -> '( )')."
+  },
+  "C": {
+   "seconds": 0.74,
+   "md_chars": 124985,
+   "tables": "96 HTML tables (106 with --keep-layout-tables) vs 114 in the dump: borderless layout tables become text by default. Nested tables (102, 104) kept inside cells, merges correct. Trailing empty input columns are dropped unless --keep-empty-cols (e.g. 일반현황 대표자 value cell). '회   사   명' -> '회사명'. 2 images extracted."
+  },
+  "D1": {
+   "seconds": 0.52,
+   "md_chars": 881,
+   "tables": "Correct 8x8 with the 6-row left rowspan; line breaks in cells as <br>."
+  },
+  "D2": {
+   "seconds": 0.85,
+   "md_chars": 4488,
+   "tables": "Default read restructures the single 57x9 table into separate tables and turns full-width title rows into paragraphs; --keep-layout-tables gives one 57x9 table identical to the dump grid. Checkbox glyphs (⧠ ☑) preserved."
+  },
+  "E": {
+   "seconds": 1.1,
+   "seconds_plain": 0.62,
+   "md_chars": 13631,
+   "plain_chars": 12216,
+   "tables": "12 HTML tables vs 26 in the dump (layout tables flattened). Bold kept as **, 22 images extracted to read/images/E_plan."
+  },
+  "general": "Fast (0.5-1.1 s per file via CLI incl. node start; MCP warm 0.01-0.05 s for small files). Merged cells and nested tables come out structurally right. Lossy points for form work: whitespace runs collapsed everywhere, empty paragraphs dropped (unless --keep-empty-paragraphs, and not in cells), paragraph vs forced line break not distinguishable (both <br>)."
+ },
+ "mcp": {
+  "tools_count": 23,
+  "tools": [
+   "parse_document",
+   "detect_format",
+   "parse_metadata",
+   "parse_pages",
+   "parse_table",
+   "compare_documents",
+   "parse_chunks",
+   "parse_form",
+   "fill_form",
+   "place_seal",
+   "add_memo",
+   "patch_document",
+   "redact_document",
+   "render_document",
+   "crop_regions",
+   "extract_tables",
+   "extract_profile",
+   "generate_document",
+   "build_agency_pack",
+   "writing_guide",
+   "agency_pack_info",
+   "lint_document",
+   "convert_to_hwpx"
+  ],
+  "schema_file": "outputs/kordoc/mcp_tools.json",
+  "results": "parse_document + patch_document gave the same results as the CLI: A 6/6, B 18/18, C 22/22, D1 8/8 in place (+10/10 in rewrite.hwpx), D2 1/2 in place (+2/2 rewrite), E 1/1. fill_form: A 6/6, B 17/17 (HWPX output). Details: outputs/kordoc/mcp_run.json, files in outputs/kordoc/mcp/ (mcp/D1_full.hwp is the unchanged in-place file from the row-insert attempt, 0 edits)."
+ },
+ "ergonomics": "Two ways to fill. (1) fill / fill_form: label->value JSON, arrays for repeated labels, `--dry-run -j fields.json` prints each target as {table,row,col} in the same coordinates as inputs/dump - best-in-class for form discovery; but whole-cell only (no replace-inside-cell) and HWP input always becomes HWPX (HWP save needs optional @rhwp/core). (2) patch / patch_document: edit kordoc's Markdown and write back in place for HWP and HWPX; precise, keeps format, but there is no cell API - the agent must edit HTML tables in the Markdown itself (scripts/mdtable.mjs). Traps: parse with -o rewrites image links (patch then treats them as image edits and falls back) - parse to stdout; MCP parse_document prepends a '[포맷: …]' header and, for long documents, a '📑 문서 구조' outline that must be stripped before patch_document; collapsed whitespace means find strings with multiple spaces must be normalized; --keep-empty-cols needed for blank input columns. HWP in-place limits: no row insert, range-tagged paragraphs skipped, extra lines in a cell become forced line breaks. Messages are excellent: patch --json lists applied/skipped edits with Korean reasons, a verification residual, and exit 2 when a fallback .rewrite.hwpx was written. The fallback copy can lose content (E: all 22 images dropped).",
+ "repro": [
+  "cd tools/kordoc && npm install --ignore-scripts kordoc@4.25.86",
+  "set KORDOC_NO_HANCOM=1 and KORDOC_OFFLINE=1 (done inside scripts/run.mjs)",
+  "node tools/kordoc/scripts/read_all.mjs            # read timings -> outputs/kordoc/read/",
+  "node tools/kordoc/scripts/run_cli.mjs A,B,C,D2,E && node tools/kordoc/scripts/run_cli.mjs D1 norow && node tools/kordoc/scripts/run_cli.mjs D1 full",
+  "node tools/kordoc/scripts/mcp_list.mjs && node tools/kordoc/scripts/run_mcp.mjs",
+  "node tools/kordoc/node_modules/kordoc/dist/cli.js fill tools/kordoc/work/A_form.hwp -j tools/kordoc/scripts/A_fill_fields.json -o x.hwp   # fails: needs @rhwp/core",
+  "node tools/kordoc/node_modules/kordoc/dist/cli.js patch tools/kordoc/work/D2_career.hwp tools/kordoc/work/D2.edited.md -o d2.hwp --json   # skipped: 범위 태그 문단 미지원"
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "tool": "rhwp",
+ "doc": "C",
+ "file": "outputs/rhwp/C_keepstyle.hwpx",
+ "exists": true,
+ "format_changed": false,
+ "bytes": 1224958,
+ "hangul": {
+  "opened": true,
+  "open_s": 0.42,
+  "dialogs": [],
+  "error": null,
+  "pages": 103,
+  "text_chars": 94025,
+  "render_s": 14.21
+ },
+ "pages_base": 103,
+ "pixels": {
+  "pages_base": 103,
+  "pages_out": 103,
+  "changed": [
+   {
+    "page": 64,
+    "ratio": 0.00145,
+    "bbox": [
+     130,
+     244,
+     553,
+     260
+    ]
+   },
+   {
+    "page": 91,
+    "ratio": 0.02342,
+    "bbox": [
+     70,
+     239,
+     838,
+     1109
+    ]
+   },
+   {
+    "page": 93,
+    "ratio": 0.05481,
+    "bbox": [
+     68,
+     238,
+     797,
+     1162
+    ]
+   },
+   {
+    "page": 95,
+    "ratio": 0.00146,
+    "bbox": [
+     198,
+     381,
+     548,
+     920
+    ]
+   },
+   {
+    "page": 103,
+    "ratio": 0.0023,
+    "bbox": [
+     259,
+     255,
+     640,
+     302
+    ]
+   }
+  ],
+  "max_ratio": 0.05481,
+  "changed_pages": [
+   64,
+   91,
+   93,
+   95,
+   103
+  ]
+ },
+ "vs_hangul_typed": {
+  "pages_base": 103,
+  "pages_out": 103,
+  "changed_pages": [
+   91,
+   103
+  ],
+  "max_ratio": 0.0013
+ },
+ "tables_base": 114,
+ "tables_out": 114,
+ "ops": {
+  "ops_total": 22,
+  "ops_ok": 22,
+  "ops_exact": 22,
+  "results": [
+   {
+    "op": "set_cell",
+    "key": "t100/r0c1",
+    "label": "일반현황 '회   사   명' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t100/r0c3",
+    "label": "일반현황 '대 표 자' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t100/r1c1",
+    "label": "일반현황 '사 업  분 야' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t100/r2c1",
+    "label": "일반현황 '주        소' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "key": "t100/r3c1",
+    "label": "일반현황 '연   락   처' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "key": "t100/r4c1",
+    "label": "일반현황 '회사설립년도' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "key": "t102/r0c0",
+    "label": "'수행실적 총괄표(최근 3년)' 제목 바로 아래 '□ 업체명:' 줄",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t102/r0c0/n0/r1c0",
+    "label": "총괄표 첫 데이터 행 '일련번호'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t102/r0c0/n0/r1c1",
+    "label": "총괄표 첫 데이터 행 '사 업 명'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t102/r0c0/n0/r1c2",
+    "label": "총괄표 첫 데이터 행 '발주처'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t102/r0c0/n0/r1c3",
+    "label": "총괄표 첫 데이터 행 '계약금액(천원)'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t102/r0c0/n0/r1c4",
+    "label": "총괄표 첫 데이터 행 '용역이행 또는 납품완료일자'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t68/r2c0",
+    "label": "개인정보 수집 동의서 첫 데이터 행 '업체명'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t68/r2c1",
+    "label": "개인정보 수집 동의서 첫 데이터 행 '성명'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t68/r2c2",
+    "label": "개인정보 수집 동의서 첫 데이터 행 '직위'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "key": "t68/r2c3",
+    "label": "개인정보 수집 동의서 첫 데이터 행 '동의여부'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t104/r2c0/n0/r1c4",
+    "label": "조직 구성도 '사업관리자(PM)' 바로 아래 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t104/r5c1",
+    "label": "기술인력 참여현황 '수행책임자' 행 '성명'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t104/r5c2",
+    "label": "기술인력 참여현황 '수행책임자' 행 '본사업 참여직위'",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "key": "t104/r9c1",
+    "label": "기술인력 참여현황 '합계' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "key": "t113/r0c1",
+    "label": "'입찰공고번호' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t113/r1c1",
+    "label": "'입  찰  건  명' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   }
+  ],
+  "failed": [],
+  "whitespace_only": [],
+  "unexpected_changes": 0,
+  "unexpected_examples": [],
+  "pics_base": 2,
+  "pics_out": 2
+ },
+ "format": {
+  "cells_same_format": 22,
+  "cells_format_changed": 0,
+  "examples": []
+ }
+}

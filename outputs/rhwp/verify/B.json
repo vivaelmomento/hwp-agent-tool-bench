@@ -1,0 +1,190 @@
+{
+ "tool": "rhwp",
+ "doc": "B",
+ "file": "outputs/rhwp/B.hwp",
+ "exists": true,
+ "format_changed": false,
+ "bytes": 53760,
+ "hangul": {
+  "opened": true,
+  "open_s": 0.04,
+  "dialogs": [],
+  "error": null,
+  "pages": 1,
+  "text_chars": 1088,
+  "render_s": 0.3
+ },
+ "pages_base": 1,
+ "pixels": {
+  "pages_base": 1,
+  "pages_out": 1,
+  "changed": [
+   {
+    "page": 1,
+    "ratio": 0.0791,
+    "bbox": [
+     78,
+     258,
+     833,
+     1127
+    ]
+   }
+  ],
+  "max_ratio": 0.0791,
+  "changed_pages": [
+   1
+  ]
+ },
+ "vs_hangul_typed": {
+  "pages_base": 1,
+  "pages_out": 1,
+  "changed_pages": [],
+  "max_ratio": 0.0
+ },
+ "tables_base": 1,
+ "tables_out": 1,
+ "ops": {
+  "ops_total": 18,
+  "ops_ok": 18,
+  "ops_exact": 18,
+  "results": [
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r0c2",
+    "label": "'업체명' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r0c7",
+    "label": "'대 표 자' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r1c2",
+    "label": "'영업소재지' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r1c7",
+    "label": "'전화번호' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r2c2",
+    "label": "'사업자번호' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r2c7",
+    "label": "'법인등록번호' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r3c2",
+    "label": "'증명서 용도' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r3c7",
+    "label": "'제 출 처' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r4c2",
+    "label": "'사 업 명' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r5c2",
+    "label": "'사업개요' 오른쪽 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r8c1",
+    "label": "'계약번호' 아래 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r8c2",
+    "label": "'계약일자' 아래 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r8c3",
+    "label": "'계약기간' 아래 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r8c5",
+    "label": "'계약금액' 아래 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r8c6",
+    "label": "'완료일자' 아래 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r8c7",
+    "label": "'지분율(%)' 아래 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "set_cell",
+    "key": "t0/r0c0/n0/r8c8",
+    "label": "'실적(원)' 아래 칸",
+    "result": "exact",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "replace_in_cell",
+    "key": "t0/r0c0/n0/r4c7",
+    "label": "'구  분' 오른쪽 칸의 첫 줄",
+    "result": "exact",
+    "actual": "〔가림〕"
+   }
+  ],
+  "failed": [],
+  "whitespace_only": [],
+  "unexpected_changes": 0,
+  "unexpected_examples": [],
+  "pics_base": 0,
+  "pics_out": 0
+ },
+ "format": {
+  "cells_same_format": 18,
+  "cells_format_changed": 0,
+  "examples": []
+ }
+}

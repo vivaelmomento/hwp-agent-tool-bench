@@ -1,0 +1,371 @@
+{
+ "pyhwpx": {
+  "version": null,
+  "docs": {
+   "A": {
+    "grade": "O",
+    "note": "연산 6/6, 3쪽(원본 1)",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "B": {
+    "grade": "O",
+    "note": "연산 18/18, 1쪽",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "C": {
+    "grade": "O",
+    "note": "연산 22/22, 103쪽",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "D1": {
+    "grade": "O",
+    "note": "연산 10/10, 서식 달라진 칸 1, 1쪽",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "D2": {
+    "grade": "O",
+    "note": "연산 2/2, 2쪽",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "E": {
+    "grade": "O",
+    "note": "연산 1/1, 11쪽(원본 10)",
+    "tool_seconds": null,
+    "self_status": null
+   }
+  }
+ },
+ "rhwp": {
+  "version": "rhwp v0.9.2, official windows-x86_64 release binary (rhwp --version = 'rhwp v0.9.2'; no source commit hash embedded, only rustc 01f6ddf7588f; zip sha256 d0b2a4676e4380d54926373019d74f29e809a72646f6aca2d29829765569779f matches SHA256SUMS.txt; rhwp.exe sha256 be12c579cac2c406cdad45c9d3179920ae6e83e962ca134fdd16a5e7466fe8ed)",
+  "docs": {
+   "A": {
+    "grade": "O",
+    "note": "연산 6/6, 3쪽(원본 1), 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 2.09,
+    "self_status": "done"
+   },
+   "B": {
+    "grade": "O",
+    "note": "연산 18/18, 1쪽, 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 1.8,
+    "self_status": "done"
+   },
+   "C": {
+    "grade": "O",
+    "note": "연산 22/22, 서식 달라진 칸 4, 103쪽, 한글 직접 입력본과 다른 쪽 2",
+    "tool_seconds": 28.34,
+    "self_status": "done"
+   },
+   "D1": {
+    "grade": "O",
+    "note": "연산 10/10, 1쪽, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 1.54,
+    "self_status": "done"
+   },
+   "D2": {
+    "grade": "O",
+    "note": "연산 2/2, 2쪽, 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 0.3,
+    "self_status": "done"
+   },
+   "E": {
+    "grade": "O",
+    "note": "연산 1/1, 11쪽(원본 10), 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 0.43,
+    "self_status": "done"
+   }
+  }
+ },
+ "hwp-mcp": {
+  "version": "hwp-mcp 0.4.0 from git main@781fc3fd81a8 (tag v0.4.0 = commit 8571bc5629 + 2 commits touching only README/test/lockfile, no src changes), built with local tsc 5.x. Engines: @rhwp/core 0.7.7 (npm, WASM shipped in the package) for the 36 local tools; rhwp 0.9.1 windows-x86_64 prebuilt release binary (downloaded by hwp-mcp itself, SHA256 2214c5b07408f184...) for the 184 proxied rhwp tools. npm hwp-mcp@0.3.0 (gitHead 3edd0c3, 2026-07-08) predates the rhwp proxy (commit 8571bc5, 2026-11-18): it has only the local tools and .hwpx-only writes, so the advertised .hwp editing (hwp_set_cell / hwp_replace_text / hwp_fill_fields) exists only in 0.4.0, which is not published to npm.",
+  "docs": {
+   "A": {
+    "grade": "O",
+    "note": "연산 6/6, 공백만 다름 1, 3쪽(원본 1), 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 1.6,
+    "self_status": "done"
+   },
+   "B": {
+    "grade": "O",
+    "note": "연산 18/18, 1쪽, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 0.47,
+    "self_status": "done"
+   },
+   "C": {
+    "grade": "O",
+    "note": "연산 22/22, 103쪽, 한글 직접 입력본과 다른 쪽 2",
+    "tool_seconds": 4.49,
+    "self_status": "done"
+   },
+   "D1": {
+    "grade": "O",
+    "note": "연산 10/10, 1쪽, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 0.43,
+    "self_status": "done"
+   },
+   "D2": {
+    "grade": "O",
+    "note": "연산 2/2, 2쪽, 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 0.18,
+    "self_status": "done"
+   },
+   "E": {
+    "grade": "O",
+    "note": "연산 1/1, 11쪽(원본 10), 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 0.52,
+    "self_status": "done"
+   }
+  }
+ },
+ "kordoc": {
+  "version": "4.25.86 (npm, gitHead fb9ca43d851c1662b4ac5c0fb9fa2cfccc675a38)",
+  "docs": {
+   "A": {
+    "grade": "O",
+    "note": "연산 6/6, 공백만 다름 1, 3쪽(원본 1), 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 2.74,
+    "self_status": "done"
+   },
+   "B": {
+    "grade": "O",
+    "note": "연산 18/18, 1쪽, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 2.42,
+    "self_status": "done"
+   },
+   "C": {
+    "grade": "O",
+    "note": "연산 22/22, 공백만 다름 2, 103쪽, 한글 직접 입력본과 다른 쪽 2",
+    "tool_seconds": 4.52,
+    "self_status": "done"
+   },
+   "D1": {
+    "grade": "P",
+    "note": "연산 8/10, 1쪽, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 5.13,
+    "self_status": "partial"
+   },
+   "D2": {
+    "grade": "P",
+    "note": "연산 1/2, 2쪽, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 2.77,
+    "self_status": "partial"
+   },
+   "E": {
+    "grade": "O",
+    "note": "연산 1/1, 11쪽(원본 10), 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 3.47,
+    "self_status": "done"
+   }
+  }
+ },
+ "hwpilot": {
+  "version": "0.1.0 @ commit 7471fdfa77c72245e538ef33852b3f60aa581042 (2026-04-20, 'Merge pull request #30 fix/hwpx-nested-tables'), run from TypeScript source via tsx 4 on Node v24.14.0 (no bun)",
+  "docs": {
+   "A": {
+    "grade": "X",
+    "note": "한글에서 안 열림(손상 경고 창)",
+    "tool_seconds": 20.4,
+    "self_status": "partial"
+   },
+   "B": {
+    "grade": "X",
+    "note": "연산 0/18, 1쪽, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 50.3,
+    "self_status": "failed"
+   },
+   "C": {
+    "grade": "P",
+    "note": "연산 14/22, 다른 곳 글자 바뀜 2, 103쪽, 한글 직접 입력본과 다른 쪽 6",
+    "tool_seconds": 60.9,
+    "self_status": "partial"
+   },
+   "D1": {
+    "grade": "P",
+    "note": "연산 2/10, 1쪽, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 20.8,
+    "self_status": "partial"
+   },
+   "D2": {
+    "grade": "O",
+    "note": "연산 2/2, 2쪽, 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 14.4,
+    "self_status": "done"
+   },
+   "E": {
+    "grade": "X",
+    "note": "연산 0/1, 10쪽, 한글 직접 입력본과 쪽수 다름(11)",
+    "tool_seconds": 7.9,
+    "self_status": "partial"
+   }
+  }
+ },
+ "python-hwpx": {
+  "version": "python-hwpx 7.3.1 (PyPI wheel sha256 90b2edcc42b0e2d40f3c812939c393dc04d7aca7c1266100a4d1f83d12271b44, lxml 6.2.1), Python 3.13.14. 지침 참고용: hwpx-plugins v8.0.2 카탈로그 커밋 789d97b9fcd651b7f45bbdf755be2f88d83ffe05, 실제 스킬 번들 airmang/python-hwpx-automation plugins-dist d942f71b7388bd49ff8125e6d5debdbfb2377a4e(원본 태그 v8.0.2, aaf20a4e). 번들이 고정한 엔진은 python-hwpx 7.0.3·python-hwpx-automation 8.0.2이고 MCP 서버는 설치·실행하지 않았다.",
+  "docs": {
+   "A": {
+    "grade": "P",
+    "note": "연산 6/6, 공백만 다름 1, 2쪽(원본 1), 형식 바뀜→.hwpx, 한글 직접 입력본과 쪽수 다름(3)",
+    "tool_seconds": 0.56,
+    "self_status": "done"
+   },
+   "B": {
+    "grade": "P",
+    "note": "연산 18/18, 1쪽, 형식 바뀜→.hwpx, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 0.57,
+    "self_status": "done"
+   },
+   "C": {
+    "grade": "O",
+    "note": "연산 22/22, 103쪽, 한글 직접 입력본과 다른 쪽 1",
+    "tool_seconds": 6.74,
+    "self_status": "done"
+   },
+   "D1": {
+    "grade": "P",
+    "note": "연산 10/10, 서식 달라진 칸 1, 1쪽, 형식 바뀜→.hwpx, 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 1.26,
+    "self_status": "done"
+   },
+   "D2": {
+    "grade": "P",
+    "note": "연산 2/2, 2쪽, 형식 바뀜→.hwpx, 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 0.67,
+    "self_status": "done"
+   },
+   "E": {
+    "grade": "P",
+    "note": "연산 1/1, 11쪽(원본 10), 형식 바뀜→.hwpx, 한글 직접 입력본과 픽셀 동일",
+    "tool_seconds": 2.22,
+    "self_status": "done"
+   }
+  }
+ },
+ "extras/hwpx-mcp": {
+  "version": "v0.3.7, commit e6803725be68f7d997d19925ca654c911ea4ba60 (git tag v0.3.7; GitHub release source, built locally with tsc)",
+  "docs": {
+   "A": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "B": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "C": {
+    "grade": "P",
+    "note": "연산 15/22, 공백만 다름 1, 다른 곳 글자 바뀜 64, 서식 달라진 칸 1, 103쪽, 한글 직접 입력본과 다른 쪽 4",
+    "tool_seconds": 2,
+    "self_status": "partial"
+   },
+   "D1": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "D2": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "E": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   }
+  }
+ },
+ "extras/hwpx-skill": {
+  "version": "v1.19.0, commit 8c0179c9fb76050ba92168747084344ddcddffd2 (git tag v1.19.0)",
+  "docs": {
+   "A": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "B": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "C": {
+    "grade": "P",
+    "note": "연산 20/22, 103쪽, 한글 직접 입력본과 다른 쪽 3",
+    "tool_seconds": 1,
+    "self_status": "partial"
+   },
+   "D1": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "D2": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "E": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   }
+  }
+ },
+ "extras/hwpxskill": {
+  "version": "commit cb5f25b6557b47b0339398d3b5d45a57bdcb4b28 (2026-06-27, default branch HEAD; repo has no release tags)",
+  "docs": {
+   "A": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "B": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "C": {
+    "grade": "P",
+    "note": "연산 19/22, 다른 곳 글자 바뀜 1, 103쪽, 한글 직접 입력본과 다른 쪽 4",
+    "tool_seconds": 1,
+    "self_status": "partial"
+   },
+   "D1": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "D2": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   },
+   "E": {
+    "grade": "-",
+    "note": "출력 없음",
+    "tool_seconds": null,
+    "self_status": null
+   }
+  }
+ }
+}

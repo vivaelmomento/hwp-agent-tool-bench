@@ -1,0 +1,22 @@
+{
+ "tool": "hwpilot",
+ "doc": "A",
+ "file": "outputs/hwpilot/A.hwp",
+ "exists": true,
+ "format_changed": false,
+ "bytes": 26624,
+ "hangul": {
+  "opened": false,
+  "open_s": 0.06,
+  "dialogs": [
+   {
+    "class": "〔가림〕",
+    "title": "글",
+    "texts": [],
+    "screenshot": "〔가림〕"
+   }
+  ],
+  "error": null
+ },
+ "pages_base": 1
+}

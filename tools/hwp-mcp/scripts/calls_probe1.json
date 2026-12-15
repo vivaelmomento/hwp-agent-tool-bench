@@ -1,0 +1,90 @@
+[
+ {
+  "id": "A-multiline-dry",
+  "tool": "hwp_set_cell",
+  "args": {
+   "path": "$W/A_form.hwp",
+   "table": 1,
+   "row": 5,
+   "col": 1,
+   "text": "〔비공개 값〕\n ○ 둘째 문단",
+   "dryRun": true
+  }
+ },
+ {
+  "id": "B-nested-try",
+  "tool": "hwp_set_cell",
+  "args": {
+   "path": "$W/B_blank.hwp",
+   "table": 0,
+   "row": 0,
+   "col": 2,
+   "text": "〔비공개 값〕",
+   "dryRun": true
+  }
+ },
+ {
+  "id": "B-replace-count",
+  "tool": "hwp_replace_text",
+  "args": {
+   "path": "$W/B_blank.hwp",
+   "find": "소프트웨어개발 (    )",
+   "replace": "소프트웨어개발 ( O )",
+   "dryRun": true
+  }
+ },
+ {
+  "id": "B-search",
+  "tool": "hwp_search",
+  "args": {
+   "path": "$W/B_blank.hwp",
+   "query": "소프트웨어개발"
+  }
+ },
+ {
+  "id": "D2-search",
+  "tool": "hwp_search",
+  "args": {
+   "path": "$W/D2_career.hwp",
+   "query": "⧠ 앱·웹 개발 및 고도화"
+  }
+ },
+ {
+  "id": "D2-replace-count",
+  "tool": "hwp_replace_text",
+  "args": {
+   "path": "$W/D2_career.hwp",
+   "find": "〔비공개 값: 바꾸기 전〕",
+   "replace": "〔비공개 값: 바꾼 뒤〕",
+   "dryRun": true
+  }
+ },
+ {
+  "id": "C-search-company",
+  "tool": "hwp_search",
+  "args": {
+   "path": "$W/C_rfp.hwpx",
+   "query": "□ 업체명:"
+  }
+ },
+ {
+  "id": "C-search-agree",
+  "tool": "hwp_search",
+  "args": {
+   "path": "$W/C_rfp.hwpx",
+   "query": "□ 동의"
+  }
+ },
+ {
+  "id": "C-set100-dry",
+  "tool": "hwp_set_cell",
+  "args": {
+   "path": "$W/C_rfp.hwpx",
+   "table": 100,
+   "row": 0,
+   "col": 1,
+   "text": "〔비공개 값〕",
+   "dryRun": true
+  }
+ }
+]

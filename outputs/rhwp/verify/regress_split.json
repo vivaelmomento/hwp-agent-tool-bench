@@ -1,0 +1,153 @@
+{
+ "tool": "rhwp",
+ "doc": "E",
+ "file": "outputs/rhwp/regress_split.hwp",
+ "exists": true,
+ "format_changed": false,
+ "bytes": 10048512,
+ "hangul": {
+  "opened": true,
+  "open_s": 0.04,
+  "dialogs": [],
+  "error": null,
+  "pages": 10,
+  "text_chars": 9781,
+  "render_s": 1.79
+ },
+ "pages_base": 10,
+ "pixels": {
+  "pages_base": 10,
+  "pages_out": 10,
+  "changed": [
+   {
+    "page": 3,
+    "ratio": 0.00612,
+    "bbox": [
+     89,
+     339,
+     812,
+     379
+    ]
+   }
+  ],
+  "max_ratio": 0.00612,
+  "changed_pages": [
+   3
+  ]
+ },
+ "vs_hangul_typed": {
+  "pages_base": 11,
+  "pages_out": 10,
+  "changed_pages": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "max_ratio": 0.31605
+ },
+ "tables_base": 26,
+ "tables_out": 26,
+ "ops": {
+  "ops_total": 1,
+  "ops_ok": 0,
+  "ops_exact": 0,
+  "results": [
+   {
+    "op": "read_all_text",
+    "result": "n/a"
+   },
+   {
+    "op": "replace_all",
+    "find": "〔가림〕",
+    "expected_hits": 1,
+    "replaced": 0,
+    "result": "wrong"
+   }
+  ],
+  "failed": [
+   {
+    "op": "replace_all",
+    "find": "〔가림〕",
+    "expected_hits": 1,
+    "replaced": 0,
+    "result": "wrong"
+   }
+  ],
+  "whitespace_only": [],
+  "unexpected_changes": 109,
+  "unexpected_examples": [
+   {
+    "key": "body100",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body101",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body102",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body103",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body104",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body105",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body106",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body107",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body109",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body110",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body113",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body114",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   }
+  ],
+  "pics_base": 22,
+  "pics_out": 22
+ },
+ "format": {
+  "cells_same_format": 0,
+  "cells_format_changed": 0,
+  "examples": []
+ }
+}

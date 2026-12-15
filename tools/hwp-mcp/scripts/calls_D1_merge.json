@@ -1,0 +1,51 @@
+[
+ {
+  "id": "D1-merge-dry",
+  "tool": "hwp_merge_cells",
+  "args": {
+   "path": "$O/D1.hwp",
+   "table": 0,
+   "row": 1,
+   "col": 0,
+   "endRow": 7,
+   "endCol": 0,
+   "dryRun": true
+  }
+ },
+ {
+  "id": "D1-merge",
+  "tool": "hwp_merge_cells",
+  "args": {
+   "path": "$O/D1.hwp",
+   "table": 0,
+   "row": 1,
+   "col": 0,
+   "endRow": 7,
+   "endCol": 0,
+   "output": "$W/D1_merged.hwp"
+  }
+ },
+ {
+  "id": "verify-D1-merged",
+  "tool": "hwp_export_tables",
+  "args": {
+   "path": "$W/D1_merged.hwp"
+  }
+ },
+ {
+  "id": "B-alt-convert",
+  "tool": "hwp_convert_hwpx",
+  "args": {
+   "path": "$W/B_blank.hwp",
+   "output": "$W/B_alt/B_blank.hwpx"
+  }
+ },
+ {
+  "id": "B-alt-search",
+  "tool": "hwp_search",
+  "args": {
+   "path": "$W/B_alt/B_blank.hwpx",
+   "query": "업체명"
+  }
+ }
+]

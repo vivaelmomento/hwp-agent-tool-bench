@@ -1,0 +1,217 @@
+{
+ "tool": "kordoc",
+ "doc": "D2",
+ "file": "outputs/kordoc/alt/D2_rewrite.hwpx",
+ "exists": true,
+ "format_changed": true,
+ "bytes": 16958,
+ "hangul": {
+  "opened": true,
+  "open_s": 0.09,
+  "dialogs": [],
+  "error": null,
+  "pages": 6,
+  "text_chars": 1210,
+  "render_s": 0.45
+ },
+ "pages_base": 2,
+ "pixels": {
+  "pages_base": 2,
+  "pages_out": 6,
+  "changed": [
+   {
+    "page": 1,
+    "ratio": 0.3623,
+    "bbox": [
+     88,
+     110,
+     821,
+     1137
+    ]
+   },
+   {
+    "page": 2,
+    "ratio": 0.53134,
+    "bbox": [
+     90,
+     111,
+     821,
+     1078
+    ]
+   }
+  ],
+  "max_ratio": 0.53134,
+  "changed_pages": [
+   1,
+   2
+  ]
+ },
+ "vs_hangul_typed": {
+  "pages_base": 2,
+  "pages_out": 6,
+  "changed_pages": [
+   1,
+   2
+  ],
+  "max_ratio": 0.53134
+ },
+ "tables_base": 1,
+ "tables_out": 1,
+ "ops": {
+  "ops_total": 2,
+  "ops_ok": 2,
+  "ops_exact": 1,
+  "results": [
+   {
+    "op": "replace_in_cell",
+    "key": "t0/r1c3",
+    "label": "'서비스유형' 오른쪽 칸의 첫 줄",
+    "result": "whitespace",
+    "actual": "〔가림〕"
+   },
+   {
+    "op": "replace_all",
+    "find": "〔가림〕",
+    "expected_hits": 3,
+    "replaced": 3,
+    "result": "exact"
+   }
+  ],
+  "failed": [],
+  "whitespace_only": [
+   {
+    "op": "replace_in_cell",
+    "key": "t0/r1c3",
+    "label": "'서비스유형' 오른쪽 칸의 첫 줄",
+    "result": "whitespace",
+    "actual": "〔가림〕"
+   }
+  ],
+  "unexpected_changes": 8,
+  "unexpected_examples": [
+   {
+    "key": "body1",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body2",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body3",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "body4",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "t0/r18c6",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "t0/r31c6",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "t0/r44c6",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   },
+   {
+    "key": "t0/r5c6",
+    "expected": "〔가림〕",
+    "actual": "〔가림〕"
+   }
+  ],
+  "pics_base": 0,
+  "pics_out": 0
+ },
+ "format": {
+  "cells_same_format": 1,
+  "cells_format_changed": 3,
+  "examples": [
+   {
+    "key": "t0/r10c2",
+    "blank_cell": [
+     {
+      "height": "1100",
+      "color": "#000000",
+      "shade": "none",
+      "bold": false,
+      "italic": false,
+      "font": "맑은 고딕",
+      "align": "CENTER"
+     }
+    ],
+    "filled": [
+     {
+      "height": "1100",
+      "color": "#000000",
+      "shade": "none",
+      "bold": true,
+      "italic": false,
+      "font": "맑은 고딕",
+      "align": "CENTER"
+     }
+    ]
+   },
+   {
+    "key": "t0/r20c2",
+    "blank_cell": [
+     {
+      "height": "1100",
+      "color": "#000000",
+      "shade": "none",
+      "bold": false,
+      "italic": false,
+      "font": "맑은 고딕",
+      "align": "CENTER"
+     }
+    ],
+    "filled": [
+     {
+      "height": "1100",
+      "color": "#000000",
+      "shade": "none",
+      "bold": true,
+      "italic": false,
+      "font": "맑은 고딕",
+      "align": "CENTER"
+     }
+    ]
+   },
+   {
+    "key": "t0/r33c2",
+    "blank_cell": [
+     {
+      "height": "1100",
+      "color": "#000000",
+      "shade": "none",
+      "bold": false,
+      "italic": false,
+      "font": "맑은 고딕",
+      "align": "CENTER"
+     }
+    ],
+    "filled": [
+     {
+      "height": "1100",
+      "color": "#000000",
+      "shade": "none",
+      "bold": true,
+      "italic": false,
+      "font": "맑은 고딕",
+      "align": "CENTER"
+     }
+    ]
+   }
+  ]
+ }
+}
